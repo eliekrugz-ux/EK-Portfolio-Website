@@ -38,19 +38,20 @@ window.SITE = {
       // Shares include reposts (15.7K + 1,160, 708 + 30, 134 + 13). From Elie's screenshots, 2026-09-24.
       { platform: "Instagram", handle: "@eliemmos", role: "Personal", url: "https://www.instagram.com/eliemmos/", avatar: "avatars/profile.jpg",
         followers: 658, posts: 19, views: 553827, likes: 30786, comments: 765, shares: 17745, saves: 1564 },
+      // TikTok @eliemmos likes = profile total (19.2K, rounded), 2026-11-30.
       { platform: "TikTok", handle: "@eliemmos", role: "Personal", url: "https://www.tiktok.com/@eliemmos", avatar: "avatars/profile.jpg",
-        followers: 313, posts: 3, views: 137379, likes: 18924, comments: 224, shares: 3218, saves: 817 },
+        followers: 313, posts: 3, views: 137379, likes: 19200, comments: 224, shares: 3218, saves: 817 },
       // Whole account, 10 reels: views 2251 + 2055 + 4007 + 1183 + 711 + 874 + 1494 + 3052 + 706 + 2282; likes 85 + 40 + 131 + 61 + 47 + 51 + 48 + 107 + 41 + 107;
       // comments 16 + 9 + 4 + 8 + 2 + 6 + 10 + 12. From Elie, 2026-11-04. Shares + reposts: 12 + 9 + 8 + 34 + 5 + 6 + 7 + 5 + 16 + 23 + 7 + 13.
       // Views also include the deleted Onsen Retreat reel (3,565).
       { platform: "Instagram", handle: "@eliemmos.mp4", role: "UGC & professional", url: "https://www.instagram.com/eliemmos.mp4/", avatar: "avatars/profile.jpg",
-        followers: 110, posts: 10, views: 22180, likes: 718, comments: 67, shares: 145 },
+        followers: 109, posts: 10, views: 22180, likes: 718, comments: 67, shares: 145 },
       // Flip UGC lives here for now; the Flip brand card shows the same videos.
       { platform: "TikTok", handle: "@eliemmos.mp4", role: "UGC & professional", url: "https://www.tiktok.com/@eliemmos.mp4", avatar: "avatars/profile.jpg",
         followers: 1, posts: 2, views: 268, likes: 3, comments: 0, shares: 0, saves: 0 },
-      // Finance UGC account (Flip + Raijin). One video so far; from Elie, 2026-10-10.
+      // Finance UGC account (Flip + Raijin). One video so far; from Elie, 2026-10-10. Followers from the public profile, 2026-11-30.
       { platform: "Instagram", handle: "@eliemmos.xlxs", role: "Finance UGC", url: "https://www.instagram.com/eliemmos.xlxs/", avatar: "avatars/xlxs.jpg",
-        followers: 22, posts: 1, views: 636, likes: 36, comments: 6 },
+        followers: 28, posts: 1, views: 636, likes: 36, comments: 6 },
     ],
     brands: [
       { name: "Flip", logo: "brands/flip.png", what: "The AI money manager you text in iMessage", role: "UGC creator", when: "2026 · current",
