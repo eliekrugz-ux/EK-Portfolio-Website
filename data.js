@@ -29,29 +29,34 @@ window.SITE = {
     avatar: "avatars/profile.jpg", // the profile picture used on Instagram and TikTok
     bio: "NYC-based creator making lifestyle, fashion, travel and fintech content.",
     niches: ["Lifestyle", "Fashion", "Travel", "Finance & fintech", "Startups", "NYC"],
-    statsAsOf: "Nov 2026",
+    statsAsOf: "Dec 2026",
     // Per-account numbers, added up from each public post on the date in `statsAsOf`.
     // Instagram likes/comments cover the posts visible to the public (12 of 19 on @eliemmos).
     // TikTok numbers were confirmed from Elie's screenshots on 2026-09-24.
     accounts: [
-      // Views are the 4 reels (517K + 17.9K + 16.9K + 2,027, 2026-10-22); likes/comments add the reels to the 12 public photo posts.
+      // Views are the 5 public reels (518K + 18K + 16.9K + 2,049 + 9, public profile 2026-12-06); likes/comments add the reels to the 12 public photo posts.
       // Shares include reposts (15.7K + 1,160, 708 + 30, 134 + 13). From Elie's screenshots, 2026-09-24.
       { platform: "Instagram", handle: "@eliemmos", role: "Personal", url: "https://www.instagram.com/eliemmos/", avatar: "avatars/profile.jpg",
-        followers: 658, posts: 19, views: 553827, likes: 30786, comments: 765, shares: 17745, saves: 1564 },
-      // TikTok @eliemmos likes = profile total (19.2K, rounded), 2026-11-30.
+        followers: 663, posts: 19, views: 554958, likes: 30786, comments: 765, shares: 17745, saves: 1564 },
+      // TikTok @eliemmos: views 106.2K + 32.5K + 2,928 and likes = profile total (19.2K, rounded), public profile 2026-12-06.
       { platform: "TikTok", handle: "@eliemmos", role: "Personal", url: "https://www.tiktok.com/@eliemmos", avatar: "avatars/profile.jpg",
-        followers: 313, posts: 3, views: 137379, likes: 19200, comments: 224, shares: 3218, saves: 817 },
+        followers: 314, posts: 3, views: 141628, likes: 19200, comments: 224, shares: 3218, saves: 817 },
       // Whole account, 10 reels: views 2251 + 2055 + 4007 + 1183 + 711 + 874 + 1494 + 3052 + 706 + 2282; likes 85 + 40 + 131 + 61 + 47 + 51 + 48 + 107 + 41 + 107;
       // comments 16 + 9 + 4 + 8 + 2 + 6 + 10 + 12. From Elie, 2026-11-04. Shares + reposts: 12 + 9 + 8 + 34 + 5 + 6 + 7 + 5 + 16 + 23 + 7 + 13.
       // Views also include the deleted Onsen Retreat reel (3,565).
+      // Views updated 2026-12-06 from the public reels grid (12 reels): 2395 + 84 + 2824 + 2441 + 8113 + 1662 + 845 + 3190 + 2127 + 2341 + 4344 + 1269 = 31,635, + 3,565 Onsen.
+      // Likes/comments/shares are still the 2026-11-04 numbers (not public).
       { platform: "Instagram", handle: "@eliemmos.mp4", role: "UGC & professional", url: "https://www.instagram.com/eliemmos.mp4/", avatar: "avatars/profile.jpg",
-        followers: 109, posts: 10, views: 22180, likes: 718, comments: 67, shares: 145 },
+        followers: 133, posts: 12, views: 35200, likes: 718, comments: 67, shares: 145 },
       // Flip UGC lives here for now; the Flip brand card shows the same videos.
       { platform: "TikTok", handle: "@eliemmos.mp4", role: "UGC & professional", url: "https://www.tiktok.com/@eliemmos.mp4", avatar: "avatars/profile.jpg",
         followers: 1, posts: 2, views: 268, likes: 3, comments: 0, shares: 0, saves: 0 },
       // Finance UGC account (Flip + Raijin). One video so far; from Elie, 2026-10-10. Followers from the public profile, 2026-11-30.
       { platform: "Instagram", handle: "@eliemmos.xlxs", role: "Finance UGC", url: "https://www.instagram.com/eliemmos.xlxs/", avatar: "avatars/xlxs.jpg",
         followers: 28, posts: 1, views: 636, likes: 36, comments: 6 },
+      // LinkedIn views = post impressions: 50K (latest post, from Elie, 2026-12-06) + 1,486 + 796 + 469.
+      { platform: "LinkedIn", handle: "elie-krugolets", role: "Professional", url: "https://www.linkedin.com/in/elie-krugolets", avatar: "avatars/profile.jpg",
+        followers: 483, views: 52751 },
     ],
     brands: [
       { name: "Flip", logo: "brands/flip.png", what: "The AI money manager you text in iMessage", role: "UGC creator", when: "2026 · current",

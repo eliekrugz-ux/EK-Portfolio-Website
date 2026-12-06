@@ -202,6 +202,7 @@ main { position: relative; max-width: 1200px; margin: 0 auto; padding: calc(var(
 .pcard::before { content: ""; position: absolute; inset: 0 0 auto; height: 3px; }
 .p-instagram::before { background: linear-gradient(90deg, #fdf497, #fd5949 40%, #d6249f 70%, #285aeb); }
 .p-tiktok::before { background: linear-gradient(90deg, #25f4ee, #fff 50%, #fe2c55); }
+.p-linkedin::before { background: #0a66c2; }
 .pcard:hover { transform: translateY(-4px); border-color: var(--line-2); }
 .pcard-top { display: flex; align-items: center; gap: 8px; font: 500 10.5px var(--mono); text-transform: uppercase; letter-spacing: .12em; }
 .pcard-top em { margin-left: auto; font-style: normal; font-size: 9px; color: var(--muted); letter-spacing: .1em; text-align: right; }
