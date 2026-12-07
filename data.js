@@ -37,7 +37,7 @@ window.SITE = {
       // Views are the 5 public reels (518K + 18K + 16.9K + 2,049 + 9, public profile 2026-12-06); likes/comments add the reels to the 12 public photo posts.
       // Shares include reposts (15.7K + 1,160, 708 + 30, 134 + 13). From Elie's screenshots, 2026-09-24.
       { platform: "Instagram", handle: "@eliemmos", role: "Personal", url: "https://www.instagram.com/eliemmos/", avatar: "avatars/profile.jpg",
-        followers: 663, posts: 19, views: 554958, likes: 30786, comments: 765, shares: 17745, saves: 1564 },
+        followers: 666, posts: 19, views: 554958, likes: 30786, comments: 765, shares: 17745, saves: 1564 },
       // TikTok @eliemmos: views 106.2K + 32.5K + 2,928 and likes = profile total (19.2K, rounded), public profile 2026-12-06.
       { platform: "TikTok", handle: "@eliemmos", role: "Personal", url: "https://www.tiktok.com/@eliemmos", avatar: "avatars/profile.jpg",
         followers: 314, posts: 3, views: 141628, likes: 19200, comments: 224, shares: 3218, saves: 817 },
