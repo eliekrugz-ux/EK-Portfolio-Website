@@ -54,9 +54,9 @@ window.SITE = {
       // Finance UGC account (Flip + Raijin). One video so far; from Elie, 2026-10-10. Followers from the public profile, 2026-11-30.
       { platform: "Instagram", handle: "@eliemmos.xlxs", role: "Finance UGC", url: "https://www.instagram.com/eliemmos.xlxs/", avatar: "avatars/xlxs.jpg",
         followers: 28, posts: 1, views: 636, likes: 36, comments: 6 },
-      // LinkedIn views = post impressions: 50K (latest post, from Elie, 2026-12-06) + 1,486 + 796 + 469.
+      // LinkedIn views = total post impressions (74,496) and followers (645), from Elie, 2026-12-07.
       { platform: "LinkedIn", handle: "elie-krugolets", role: "Professional", url: "https://www.linkedin.com/in/elie-krugolets", avatar: "avatars/profile.jpg",
-        followers: 483, views: 52751 },
+        followers: 645, views: 74496 },
     ],
     brands: [
       { name: "Todd Agriscience", logo: "brands/todd.svg", what: "A deep-tech agriculture startup building farm sustainability management software", role: "GTM & Finance Intern", when: "Nov 2026 · current",
@@ -97,7 +97,7 @@ window.SITE = {
       ["Lifestyle & fashion posts", "Product placement in everyday NYC, travel and outfit content."],
     ],
     elsewhere: [
-      { name: "LinkedIn", handle: "elie-krugolets · 483 followers", url: "https://www.linkedin.com/in/elie-krugolets", blurb: "Career updates, wins, and what I'm building." },
+      { name: "LinkedIn", handle: "elie-krugolets · 645 followers", url: "https://www.linkedin.com/in/elie-krugolets", blurb: "Career updates, wins, and what I'm building." },
       { name: "GitHub", handle: "eliekrugz-ux", url: "https://github.com/eliekrugz-ux", blurb: "The code behind Forge and my other projects." },
     ],
   },
