@@ -41,8 +41,8 @@
         <stop offset="0" stop-color="#fdf497"/><stop offset=".08" stop-color="#fdf497"/><stop offset=".45" stop-color="#fd5949"/>
         <stop offset=".62" stop-color="#d6249f"/><stop offset=".92" stop-color="#285aeb"/></radialGradient></defs>
       <path fill="url(#ig-grad)" d="${d}"/>`,
-    TikTok: d => `<path fill="#25F4EE" transform="translate(-.8 -.6)" d="${d}"/><path fill="#FE2C55" transform="translate(.8 .6)" d="${d}"/><path fill="#fff" d="${d}"/>`,
-    GitHub: d => `<path fill="#fff" d="${d}"/>`,
+    TikTok: d => `<path fill="#25F4EE" transform="translate(-.8 -.6)" d="${d}"/><path fill="#FE2C55" transform="translate(.8 .6)" d="${d}"/><path fill="var(--fg)" d="${d}"/>`,
+    GitHub: d => `<path fill="var(--fg)" d="${d}"/>`,
   };
   const icon = name => window.ICONS && ICONS[name]
     ? `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${(BRAND[name] || (d => `<path fill="currentColor" d="${d}"/>`))(ICONS[name])}</svg>` : "";
@@ -63,6 +63,17 @@
   document.getElementById("overlay-nav").innerHTML = navLinks;
   document.getElementById("year-roman").textContent = roman(new Date().getFullYear());
 
+  // Light / dark switch. Dark is the house default; the choice is remembered on this device.
+  const themeBtn = document.getElementById("theme");
+  const syncThemeBtn = () => themeBtn.setAttribute("aria-label",
+    document.documentElement.dataset.theme === "light" ? "Switch to dark mode" : "Switch to light mode");
+  syncThemeBtn();
+  themeBtn.addEventListener("click", () => {
+    const light = document.documentElement.dataset.theme !== "light";
+    if (light) document.documentElement.dataset.theme = "light"; else delete document.documentElement.dataset.theme;
+    try { localStorage.setItem("ek-theme", light ? "light" : "dark"); } catch (e) {}
+    syncThemeBtn();
+  });
 
   const menuBtn = document.getElementById("menu");
   const overlay = document.getElementById("overlay");

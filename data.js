@@ -59,6 +59,10 @@ window.SITE = {
         followers: 483, views: 52751 },
     ],
     brands: [
+      { name: "Todd Agriscience", logo: "brands/todd.svg", what: "A deep-tech agriculture startup building farm sustainability management software", role: "GTM & Finance Intern", when: "Nov 2026 · current",
+        // Wordmark from toddagriscience.com. Colors from the site: off-white #FDFDFB, ink #2A2727, leaf green from its photography.
+        theme: { light: true, logoBg: "#fdfdfb", bg: "linear-gradient(155deg, #fdfdfb 0%, #eef0e6 100%)", line: "#9db48a", accent: "#2a2727", ink: "#fdfdfb", font: "'Inter', Arial, sans-serif" },
+        links: [["toddagriscience.com", "https://toddagriscience.com"], ["Todd on Instagram", "https://www.instagram.com/toddagriscience/"]] },
       { name: "Flip", logo: "brands/flip.png", what: "The AI money manager you text in iMessage", role: "UGC creator", when: "2026 · current",
         // Flip UGC: 2 TikToks on @eliemmos.mp4 (268 views, 2026-09-24) + the Flip/Raijin reel on @eliemmos.xlxs (636 views, 2026-10-22).
         // Not counted in his own totals.
