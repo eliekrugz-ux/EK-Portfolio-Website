@@ -110,8 +110,6 @@
     shares: socialTotal("shares"),
     saves: socialTotal("saves"),
   };
-  REACH.interactions = REACH.likes + REACH.comments + REACH.shares + REACH.saves;
-  const interactionMix = `${compact(REACH.likes)} likes · ${compact(REACH.comments)} comments · ${compact(REACH.shares)} shares · ${compact(REACH.saves)} saves`;
 
 
   // ---------- home ----------
@@ -120,7 +118,7 @@
       ["Products live", String(S.work.length), true],
       ["Countries", String(T.places.length)],
       ["Content views", `${compact(REACH.views)}+`, true],
-      ["Interactions", `${compact(REACH.interactions)}+`, true, interactionMix],
+      ["Followers", REACH.followers.toLocaleString(), true],
     ];
     app.innerHTML = `
       <section class="hero">
@@ -216,8 +214,7 @@
         <div class="mk-totals">
           <div><b>${REACH.followers.toLocaleString()}</b><span>Followers</span></div>
           <div><b>${compact(REACH.views)}+</b><span>Content views</span></div>
-          <div title="${esc(interactionMix)}"><b>${compact(REACH.interactions)}+</b><span>Interactions</span></div>
-          <p class="mk-mix">${esc(interactionMix)}</p>
+          <div><b>${K.accounts.length}</b><span>Accounts</span></div>
           <p class="mk-mix">These numbers aren't live. I update them by hand, so the real counts are likely higher (last updated ${esc(K.statsAsOf)}).</p>
           <a class="mk-cta" href="${esc(mailto)}">Work with me →</a>
         </div>
@@ -233,7 +230,7 @@
           </div>
           <div class="pcard-big"><b>${compact(a.followers)}</b><span>${a.followers === 1 ? "follower" : "followers"}</span></div>
           <dl class="pcard-stats">
-            ${[["Views", a.views], ["Likes", a.likes], ["Comments", a.comments]]
+            ${[["Views", a.views]]
               .filter(([, v]) => v != null).slice(0, 3)
               .map(([k, v]) => `<div><dt>${k}</dt><dd>${compact(v)}</dd></div>`).join("")}
           </dl>
@@ -249,7 +246,7 @@
             <div class="bcard-head"><h3>${esc(b.name)}</h3><span class="pill">${esc(b.role)}</span></div>
             <p>${esc(b.what)}</p>
             ${b.stats ? `
-              <dl class="bcard-stats">${Object.entries(b.stats).map(([k, v]) =>
+              <dl class="bcard-stats">${Object.entries(b.stats).filter(([k]) => k === "views" || k === "videos").map(([k, v]) =>
                 `<div><dt>${esc(k)}</dt><dd>${compact(v)}</dd></div>`).join("")}</dl>
               ${b.statsNote ? `<p class="bcard-note">${esc(b.statsNote)}</p>` : ""}` : ""}
             <div class="bcard-foot"><span>${esc(b.when)}</span>${b.links.map(([l, u]) => `<a ${ext(u)}>${esc(l)} ↗</a>`).join("")}</div>
@@ -272,7 +269,7 @@
         <ol class="posts">${S.posts.map(p => `
           <li data-reveal><a ${ext(p.url)}>
             <span class="d">${esc(p.date)}</span>
-            <span><span class="label">${esc(p.platform)}</span><p>${esc(p.text)}</p>${p.stats ? `<span class="p-stats">${esc(p.stats)}</span>` : ""}</span>
+            <span><span class="label">${esc(p.platform)}</span><p>${esc(p.text)}</p>${p.stats ? `<span class="p-stats">${esc(p.stats.split(" · ")[0])}</span>` : ""}</span>
           </a></li>`).join("")}
         </ol>` : ""}
 
