@@ -47,7 +47,7 @@ window.SITE = {
       // Views updated 2026-12-06 from the public reels grid (12 reels): 2395 + 84 + 2824 + 2441 + 8113 + 1662 + 845 + 3190 + 2127 + 2341 + 4344 + 1269 = 31,635, + 3,565 Onsen.
       // Likes/comments/shares are still the 2026-11-04 numbers (not public).
       { platform: "Instagram", handle: "@eliemmos.mp4", role: "UGC & professional", url: "https://www.instagram.com/eliemmos.mp4/", avatar: "avatars/profile.jpg",
-        followers: 133, posts: 12, views: 35200, likes: 718, comments: 67, shares: 145 },
+        followers: 139, posts: 12, views: 46343, likes: 718, comments: 67, shares: 145 },
       // Flip UGC lives here for now; the Flip brand card shows the same videos.
       { platform: "TikTok", handle: "@eliemmos.mp4", role: "UGC & professional", url: "https://www.tiktok.com/@eliemmos.mp4", avatar: "avatars/profile.jpg",
         followers: 1, posts: 2, views: 268, likes: 3, comments: 0, shares: 0, saves: 0 },
