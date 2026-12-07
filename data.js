@@ -122,6 +122,15 @@ window.SITE = {
 
   // One line under the name on the home page.
   focus: ["Entrepreneurship", "Social Media", "Finance"],
+  lede: "Finance at Baruch. I build products, make content and go to market for startups. Brooklyn, est. MMVIII.",
+
+  // "Visas" on the home page: what I'm doing right now, newest first.
+  now: [
+    { role: "GTM & Finance Intern", org: "Todd Agriscience", since: "Nov 2026", url: "https://toddagriscience.com" },
+    { role: "GTM Research", org: "Recurra AI", since: "Nov 2026" },
+    { role: "Student Builder Group Leader", org: "AWS Student Builder Groups, Baruch", since: "Oct 2026" },
+    { role: "Member", org: "Scholars of Finance, Baruch", since: "Sep 2026" },
+  ],
 
   // The passport on the About page.
   passport: [
@@ -192,6 +201,12 @@ window.SITE = {
       url: "https://signlr.app",
       summary: "A fintech SaaS that turns market data into AI-assisted trade plans for retail traders, built on my own quantitative indicators. It also has a live stock screener, subscription billing and user accounts.",
       stack: "Supabase · Stripe · Alpaca · OpenYield · Claude API",
+    },
+    {
+      name: "Flipper", ticker: "FLPR", since: "10.26", role: "Builder · Terac Zero Human Hackathon",
+      url: "https://flipperdeals.vercel.app",
+      summary: "A resale-deals site built and shipped in a day at the Terac Zero Human Hackathon. It finds underpriced second-hand furniture, clothing, sneakers, watches, cameras and more, with comps, fees and net profit worked out.",
+      stack: "Supabase · Whop · Vercel",
     },
   ],
 

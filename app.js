@@ -12,16 +12,13 @@
   const T = S.travel;
   const stateCount = T.states.filter(s => s !== "District of Columbia").length;
 
-  // Every page is a numbered chapter.
+  // Five pages, each a page of the passport. About lives on the home page; Finance and High School live in the Record.
   const CHAPTERS = [
-    { key: "about", nav: "About", title: "The Passport", teaser: "Who I am" },
-    { key: "socials", nav: "Socials", title: "The Media Kit", teaser: "Stats · brands · UGC" },
-    { key: "work", nav: "Work", title: "Holdings", teaser: "Forge · Signlr" },
-    { key: "record", nav: "Record", title: "The Ledger", teaser: "MMVIII to today" },
-    { key: "finance", nav: "Finance", title: "The Finance Journey", teaser: "DYCD to Baruch" },
-    { key: "high-school", nav: "High School", title: "The Murrow Years", teaser: "MMXXII to MMXXVI" },
-    { key: "travel", nav: "Travel", title: "Journeys", teaser: `${T.places.length} countries · ${stateCount} states` },
-    { key: "resume", nav: "Resume", title: "Dossier", teaser: "The full record" },
+    { key: "work", nav: "Work", title: "The Collection" },
+    { key: "socials", nav: "Socials", title: "The Media Kit" },
+    { key: "record", nav: "Record", title: "The Ledger" },
+    { key: "travel", nav: "Travel", title: "Stamps" },
+    { key: "resume", nav: "Resume", title: "Dossier" },
   ];
   CHAPTERS.forEach((c, i) => { c.num = roman(i + 1); });
 
@@ -94,11 +91,34 @@
     const c = CHAPTERS.find(c => c.key === key);
     return `
       <header class="ch-head">
-        <span class="ch-big" aria-hidden="true">${c.num}</span>
-        <span class="ch-num">Chapter ${c.num} · ${esc(c.nav)}</span>
-        <h1>${esc(c.title)}</h1>
-        ${sub ? `<p>${esc(sub)}</p>` : ""}
+        <div>
+          <span class="ch-num"><i>${c.num}</i>${esc(c.nav)}</span>
+          <h1>${esc(c.title)}</h1>
+          ${sub ? `<p>${esc(sub)}</p>` : ""}
+        </div>
+        <span class="ch-stamp" aria-hidden="true">Page<b>${c.num}</b>Maison EK</span>
       </header>`;
+  };
+
+  // "08.26" -> "Aug 2026"
+  const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const monthYear = mmyy => { const [m, y] = mmyy.split("."); return `${MONTHS[+m - 1]} 20${y}`; };
+  const fleur = cls => `<svg class="${cls}" viewBox="-40 0 80 100" aria-hidden="true"><use href="#fleur" /></svg>`;
+  const brandChip = b => `<span class="chip" title="${esc(b.name)}"${b.theme && b.theme.logoBg ? ` style="background:${esc(b.theme.logoBg)}"` : ""}>${b.logo ? `<img src="${esc(b.logo)}" alt="${esc(b.name)}" loading="lazy">` : esc(b.name)}</span>`;
+  const workCard = (w, full) => `
+    <article class="wcard" data-reveal>
+      <span class="entry">Entry ${esc(monthYear(w.since))}</span>
+      <div class="w-tile" aria-hidden="true">${esc(w.name.slice(0, w.name === "Flipper" ? 2 : 1))}</div>
+      <h3>${esc(w.name)}</h3>
+      <p class="w-role">${esc(w.role)}</p>
+      <p>${esc(w.summary)}</p>
+      ${full ? `<p class="w-stack">${esc(w.stack)}</p>` : ""}
+      ${w.url ? `<a class="w-visit" ${ext(w.url)}>${esc(w.url.replace(/^https?:\/\//, ""))} ↗</a>` : ""}
+    </article>`;
+  const stampHTML = (name, top, i, attrs = "") => {
+    const shapes = ["circle", "rect", "oval"];
+    return `<button class="stamp s-${shapes[i % 3]}${i % 3 === 1 ? " wine" : ""}" style="--r:${((i * 37) % 13) - 6}deg" ${attrs}>
+      <small>${esc(top)}</small><b>${esc(name)}</b><small>Admitted</small></button>`;
   };
 
   // Social numbers added up across every account in the media kit.
@@ -118,66 +138,64 @@
 
   // ---------- home ----------
   function renderHome() {
-    const stats = [
-      ["Products live", "2", true],
-      ["Countries", String(T.places.length)],
-      ["Content views", `${compact(REACH.views)}+`, true],
-      ["Interactions", `${compact(REACH.interactions)}+`, true, interactionMix],
+    const mrz1 = `P<USA${S.name.split(" ").reverse().join("<<").toUpperCase()}`.padEnd(40, "<").slice(0, 40);
+    const mrz2 = `BARUCH<FINANCE<<GTM<<BUILDER<<MMVIII`.padEnd(40, "<").slice(0, 40);
+    const [first, ...rest] = S.name.split(" ");
+    const figs = [
+      [`${compact(REACH.views)}+`, "content views"],
+      [REACH.followers.toLocaleString(), "followers"],
+      [String(T.places.length), "countries & territories"],
+      [String(S.work.length), "products shipped"],
     ];
+    const pp = S.passport.slice(0, 8);
+    const mailto = `mailto:${S.email}?subject=${encodeURIComponent("Hello Elie")}`;
     app.innerHTML = `
-      <section class="hero">
-        <svg class="crest" viewBox="-40 0 80 100" aria-hidden="true">${fleurPaths}</svg>
-        <h1 class="hero-name">${esc(S.name)}</h1>
-        <p class="hero-focus">${S.focus.map(esc).join(" · ")}</p>
-        <p class="hero-est">Brooklyn · Est. MMVIII</p>
-        <button class="hero-cue" id="cue">Contents ↓</button>
-      </section>
-      <section class="market" data-reveal aria-label="At a glance">
-        ${stats.map(([k, v, up, note]) => `<div${note ? ` title="${esc(note)}"` : ""}><span>${esc(k)}</span><b>${up ? `<em>▲</em>` : ""}${esc(v)}</b>${note ? `<small>${esc(note)}</small>` : ""}</div>`).join("")}
-      </section>
-      <section class="contents" id="contents">
-        <h2 class="label">Contents</h2>
-        <ol>${CHAPTERS.map(c => `
-          <li data-reveal><a href="#/${c.key}">
-            <span class="c-num">${c.num}.</span>
-            <span class="c-title">${esc(c.title)}</span>
-            <span class="c-teaser">${esc(c.teaser)}</span>
-          </a></li>`).join("")}
-        </ol>
-      </section>`;
-    document.getElementById("cue").addEventListener("click", () =>
-      document.getElementById("contents").scrollIntoView({ behavior: "smooth" }));
-  }
-
-  // ---------- I. about ----------
-  function renderAbout() {
-    const mrz1 = `P<BKN${S.name.split(" ").reverse().join("<<").toUpperCase()}`.padEnd(44, "<").slice(0, 44);
-    const mrz2 = `EK2008<<${S.focus.join("<").toUpperCase().replace(/ /g, "<")}`.padEnd(44, "<").slice(0, 44);
-    app.innerHTML = `
-      ${chapterHead("about")}
-      <section class="about">
-        <div class="passport" data-reveal>
-          <div class="pp-head">
-            <svg viewBox="-40 0 80 100" aria-hidden="true"><use href="#fleur" /></svg>
-            <span>Passport · Passeport · Паспорт</span>
-          </div>
-          <div class="pp-body">
-            <div class="pp-photo">
-              ${S.photo ? `<img src="${esc(S.photo)}" alt="${esc(S.name)}" onerror="this.remove()">` : ""}
-              ${ekMark}
-            </div>
-            <dl>${S.passport.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
-          </div>
-          <div class="pp-mrz" aria-hidden="true">${esc(mrz1)}<br>${esc(mrz2)}</div>
-          <div class="pp-stamp" aria-hidden="true"><span>Brooklyn</span><svg viewBox="-40 0 80 100"><use href="#fleur" /></svg><span>New York</span></div>
+      <section class="mp-hero">
+        <div class="mp-intro">
+          <h1 class="mp-name">${esc(first)}<br><em>${esc(rest.join(" "))}</em></h1>
+          <p class="mp-lede">${esc(S.lede)}</p>
+          <ol class="mp-visas" aria-label="Right now">${S.now.map((n, i) => `
+            <li><i>${roman(i + 1)}</i>
+              <div>${n.url ? `<a ${ext(n.url)}><b>${esc(n.role)}</b></a>` : `<b>${esc(n.role)}</b>`}<small>${esc(n.org)}</small></div>
+              <span class="vs">Entry ${esc(n.since)}</span></li>`).join("")}
+          </ol>
         </div>
-        <div class="story">
+        <div class="mp-pp">
+          <h2>${fleur("pp-fl")}Passeport · Maison Krugolets<span>P. I</span></h2>
+          <div class="mp-data">
+            <div class="mp-arch">${S.photo ? `<img src="${esc(S.photo)}" alt="${esc(S.name)}">` : ""}</div>
+            <dl>${pp.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
+          </div>
+          <p class="mp-mrz" aria-hidden="true">${esc(mrz1)}<br>${esc(mrz2)}</p>
+          <div class="mp-seal" aria-hidden="true">Brooklyn${fleur("seal-fl")}New York</div>
+        </div>
+      </section>
+
+      <section class="mp-figs" aria-label="At a glance">${figs.map(([v, k]) => `<div data-reveal><b>${esc(v)}</b><span>${esc(k)}</span></div>`).join("")}</section>
+
+      <section class="mp-about" id="about">
+        <h2 class="mp-h" data-reveal>About</h2>
+        <div class="mp-story">
           ${S.about.map(p => `<p data-reveal>${esc(p)}</p>`).join("")}
           <div class="story-links" data-reveal>
-            <a href="mailto:${esc(S.email)}">✉ ${esc(S.email)}</a>
-            ${liveSocials.map(s => `<a ${ext(s.url)}>↗ ${esc(s.name)}</a>`).join("")}
+            <a href="${esc(mailto)}">${esc(S.email)}</a>
+            ${liveSocials.map(s => `<a ${ext(s.url)}>${esc(s.name)} ↗</a>`).join("")}
           </div>
         </div>
+      </section>
+
+      <div class="mp-sec" data-reveal><h2 class="mp-h">The collection</h2><a href="#/work">All work →</a></div>
+      <section class="wgrid">${S.work.map(w => workCard(w)).join("")}</section>
+
+      <div class="mp-sec" data-reveal><h2 class="mp-h">Houses I've worked with</h2><a href="#/socials">Media kit →</a></div>
+      <section class="houses" data-reveal>${S.mediaKit.brands.map(brandChip).join("")}</section>
+
+      <div class="mp-sec" data-reveal><h2 class="mp-h">Stamps</h2><a href="#/travel">${T.places.length} countries &amp; territories →</a></div>
+      <section class="stamps home-stamps" data-reveal>${T.places.slice(0, 12).map((p, i) => stampHTML(p.name, p.region === "Caribbean & Atlantic" ? "Caribbean" : p.region, i, `onclick="location.hash='#/travel'"`)).join("")}</section>
+
+      <section class="mk-contact" data-reveal>
+        <h2>Let's make something together.</h2>
+        <a class="mk-cta" href="${esc(mailto)}">${esc(S.email)} →</a>
       </section>`;
   }
 
@@ -277,34 +295,18 @@
 
   // ---------- III. work ----------
   function renderWork() {
+    const brands = S.mediaKit.brands;
     app.innerHTML = `
-      ${chapterHead("work", "Products I designed, built and launched myself.")}
-      <section class="term" data-reveal>
-        <div class="term-bar"><span><em>●</em> Holdings</span><span>${S.work.length} positions · all live</span></div>
-        <div class="term-row term-cols" aria-hidden="true">
-          <span>Ticker</span><span>Name</span><span>Since</span><span>Role</span><span>Status</span>
-        </div>
-        ${S.work.map((w, i) => `
-          <div class="holding">
-            <button class="term-row" aria-expanded="true" data-w="${i}">
-              <span class="tk-sym">${esc(w.ticker)}</span>
-              <span class="h-name">${esc(w.name)}</span>
-              <span>${esc(w.since)}</span>
-              <span>${esc(w.role)}</span>
-              <span class="h-status">▲ Live</span>
-            </button>
-            <div class="h-detail">
-              <p>${esc(w.summary)}</p>
-              <div class="h-stack">${esc(w.stack)}</div>
-              ${w.url ? `<a class="h-visit" ${ext(w.url)}>Visit ${esc(w.url.replace(/^https?:\/\//, ""))} ↗</a>` : ""}
-            </div>
-          </div>`).join("")}
-      </section>`;
-    app.querySelectorAll("[data-w]").forEach(b => b.addEventListener("click", () => {
-      const d = b.nextElementSibling;
-      d.hidden = !d.hidden;
-      b.setAttribute("aria-expanded", !d.hidden);
-    }));
+      ${chapterHead("work", "Products I designed, built and launched myself, and the companies I work with.")}
+      <section class="wgrid">${S.work.map(w => workCard(w, true)).join("")}</section>
+      <div class="mp-sec" data-reveal><h2 class="mp-h">Right now</h2></div>
+      <ol class="mp-visas wide">${S.now.map((n, i) => `
+        <li data-reveal><i>${roman(i + 1)}</i>
+          <div>${n.url ? `<a ${ext(n.url)}><b>${esc(n.role)}</b></a>` : `<b>${esc(n.role)}</b>`}<small>${esc(n.org)}</small></div>
+          <span class="vs">Entry ${esc(n.since)}</span></li>`).join("")}
+      </ol>
+      <div class="mp-sec" data-reveal><h2 class="mp-h">Houses I've worked with</h2><a href="#/socials">Results in the media kit →</a></div>
+      <section class="houses" data-reveal>${brands.map(brandChip).join("")}</section>`;
   }
 
   // ---------- IV. record ----------
@@ -332,7 +334,15 @@
             return `<li><span class="e-date">${esc(e.date)}</span><div>${text}${e.detail ? `<p class="e-detail" hidden>${esc(e.detail)}</p>` : ""}</div><span class="e-tags">${tags}</span></li>`;
           }).join("")}</ol>
         </section>`).join("")}
-      </div>`;
+      </div>
+      ${[["finance", "The Finance Journey", S.journeys.finance], ["high-school", "The Murrow Years", S.journeys.highschool]].map(([id, title, j]) => `
+        <section class="journey" id="${id}">
+          <div class="mp-sec" data-reveal><h2 class="mp-h">${esc(title)}</h2></div>
+          <p class="j-intro" data-reveal>${esc(j.intro)}</p>
+          <ol class="steps">${j.steps.map(s => `
+            <li data-reveal><span class="w">${esc(s.when)}</span><div><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></div></li>`).join("")}
+          </ol>
+        </section>`).join("")}`;
     app.querySelectorAll("[data-f]").forEach(b => b.addEventListener("click", () => { filter = b.dataset.f; renderRecord(); reveal(); }));
     app.querySelectorAll("button.e-text").forEach(b => b.addEventListener("click", () => {
       const d = b.nextElementSibling;
@@ -340,15 +350,6 @@
       b.setAttribute("aria-expanded", !d.hidden);
       b.querySelector(".more").textContent = d.hidden ? "+" : "–";
     }));
-  }
-
-  // ---------- V & VI. journeys ----------
-  function renderJourney(key, j) {
-    app.innerHTML = `
-      ${chapterHead(key, j.intro)}
-      <ol class="steps">${j.steps.map(s => `
-        <li data-reveal><span class="w">${esc(s.when)}</span><div><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></div></li>`).join("")}
-      </ol>`;
   }
 
   // ---------- VII. travel ----------
@@ -366,7 +367,6 @@
 
   function renderTravel() {
     const far = T.places.filter(p => p.at).map(p => ({ p, d: miles(T.home, p.at) })).sort((a, b) => b.d - a.d)[0];
-    const shapes = ["circle", "rect", "oval"];
     const tilt = i => ((i * 37) % 13) - 6;
     const regions = [...new Set(T.places.map(p => p.region))];
     let n = 0;
@@ -394,10 +394,7 @@
       ${regions.map(r => `
         <section class="stamp-group">
           <h2 class="label">${esc(r)}</h2>
-          <div class="stamps">${T.places.filter(p => p.region === r).map(p => { const i = n++; return `
-            <button class="stamp s-${shapes[i % 3]}" style="--r:${tilt(i)}deg" data-place="${esc(p.name)}">
-              <small>${esc(r === "Caribbean & Atlantic" ? "Caribbean" : r)}</small><b>${esc(p.name)}</b><small>⚜ Visited</small>
-            </button>`; }).join("")}
+          <div class="stamps">${T.places.filter(p => p.region === r).map(p => stampHTML(p.name, r === "Caribbean & Atlantic" ? "Caribbean" : r, n++, `data-place="${esc(p.name)}"`)).join("")}
           </div>
         </section>`).join("")}
       <section class="stamp-group">
@@ -464,18 +461,18 @@
   // ---------- router ----------
   const routes = {
     "": renderHome,
-    about: renderAbout,
     socials: renderSocials,
     work: renderWork,
     record: renderRecord,
-    finance: () => renderJourney("finance", S.journeys.finance),
-    "high-school": () => renderJourney("high-school", S.journeys.highschool),
     travel: renderTravel,
     resume: renderResume,
   };
+  // Old chapter links keep working: they open the page that now holds them.
+  const MOVED = { about: ["", "about"], finance: ["record", "finance"], "high-school": ["record", "high-school"] };
 
   function route() {
-    const key = location.hash.replace(/^#\/?/, "").split("?")[0];
+    let key = location.hash.replace(/^#\/?/, "").split("?")[0], anchor = null;
+    if (MOVED[key]) [key, anchor] = MOVED[key];
     const current = routes[key] ? key : "";
     setMenu(false);
     app.style.animation = "none"; void app.offsetWidth; app.style.animation = "";
@@ -485,8 +482,9 @@
     document.querySelectorAll(".nav a, #overlay-nav a").forEach(a =>
       a.classList.toggle("active", a.getAttribute("href").replace(/^#\/?/, "") === current));
     const c = CHAPTERS.find(c => c.key === current);
-    document.title = c ? `${c.num}. ${c.nav} · ${S.name}` : S.name;
-    window.scrollTo(0, 0);
+    document.title = c ? `${c.nav} · ${S.name}` : S.name;
+    const target = anchor && document.getElementById(anchor);
+    if (target) target.scrollIntoView(); else window.scrollTo(0, 0);
   }
 
   window.addEventListener("hashchange", route);
