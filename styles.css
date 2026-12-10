@@ -549,3 +549,131 @@ body, .top, .pcard, .bcard, .passport { transition: background-color .35s, color
   .ritem ul { color: #000; }
   .rsec { padding: 10px 0; break-inside: avoid; }
 }
+
+/* ---------- Boarding intro (intro.js): pass, stamp, tear, takeoff ---------- */
+.boarding-screen { display: none; }
+html.boarding { overflow: hidden; }
+html.boarding .boarding-screen {
+  display: grid; place-items: center; position: fixed; inset: 0; z-index: 100; overflow: hidden;
+  background: radial-gradient(ellipse at 50% 120%, var(--accent-wash), transparent 60%), var(--bg);
+  clip-path: inset(0 0 0 0); transition: clip-path .9s cubic-bezier(.7,0,.2,1);
+}
+.boarding-screen[data-stage="open"] { clip-path: inset(0 0 100% 0); }
+
+.bd-board {
+  position: absolute; top: 22px; left: var(--gutter); right: var(--gutter); display: flex; gap: 28px; flex-wrap: wrap;
+  font: 500 10.5px var(--mono); text-transform: uppercase; letter-spacing: .2em; color: var(--muted);
+  padding-bottom: 14px; border-bottom: 1px solid var(--line);
+}
+.bd-status { margin-left: auto; color: var(--accent); animation: bd-blink 1s steps(2) infinite; }
+.boarding-screen[data-stage="runway"] .bd-status, .boarding-screen[data-stage="takeoff"] .bd-status { animation: none; }
+@keyframes bd-blink { 50% { opacity: .25; } }
+
+.bd-pass {
+  position: relative; display: grid; grid-template-columns: 1fr 150px; width: min(720px, 90vw);
+  animation: bd-drop 1s cubic-bezier(.2,.8,.2,1) both;
+  transition: opacity .5s, transform .6s cubic-bezier(.6,0,.4,1);
+}
+@keyframes bd-drop { from { opacity: 0; transform: translateY(-60px) rotate(-3deg); } }
+.bd-main, .bd-stub {
+  position: relative; background: linear-gradient(155deg, var(--pp-1), var(--pp-2));
+  border: 1px solid var(--pp-line); color: var(--fg);
+}
+.bd-main { border-radius: 14px 0 0 14px; border-right: none; padding: 26px 30px 24px; overflow: hidden; }
+.bd-stub {
+  border-radius: 0 14px 14px 0; border-left: 2px dashed var(--pp-line); padding: 26px 18px;
+  display: flex; flex-direction: column; gap: 10px; justify-content: center;
+  font: 500 10px var(--mono); text-transform: uppercase; letter-spacing: .16em; color: var(--muted);
+  transition: transform .7s cubic-bezier(.5,0,.6,1), opacity .7s;
+}
+.bd-stub b { font: 500 46px/1 var(--display); color: var(--fg); letter-spacing: 0; }
+.bd-stub::before, .bd-stub::after { content: ""; position: absolute; left: -9px; width: 16px; height: 16px; border-radius: 50%; background: var(--bg); }
+.bd-stub::before { top: -9px; } .bd-stub::after { bottom: -9px; }
+
+.bd-top { display: flex; justify-content: space-between; gap: 12px; font: 500 10px var(--mono); text-transform: uppercase; letter-spacing: .18em; color: var(--muted); }
+.bd-house { display: inline-flex; align-items: center; gap: 8px; color: var(--accent); }
+.bd-house svg, .bd-stamp svg { width: 12px; height: 16px; fill: none; stroke: currentColor; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+.bd-route { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 18px; margin: 22px 0 20px; }
+.bd-route b { display: block; font: 500 clamp(44px, 8vw, 68px)/.9 var(--display); }
+.bd-route span { font: 500 10px var(--mono); text-transform: uppercase; letter-spacing: .16em; color: var(--muted); }
+.bd-route > div:last-child { text-align: right; }
+.bd-arc { width: 100%; height: 34px; }
+.bd-arc path { fill: none; stroke: var(--accent); stroke-width: 1.2; stroke-dasharray: 3 4; }
+.bd-arc circle { fill: var(--accent); }
+.bd-fields { display: grid; grid-template-columns: repeat(4, auto); gap: 14px 22px; justify-content: start; }
+.bd-fields div { animation: rise .7s cubic-bezier(.2,.7,.2,1) both; }
+.bd-fields div:nth-child(1) { animation-delay: .35s; } .bd-fields div:nth-child(2) { animation-delay: .45s; }
+.bd-fields div:nth-child(3) { animation-delay: .55s; } .bd-fields div:nth-child(4) { animation-delay: .65s; }
+.bd-fields div:nth-child(5) { animation-delay: .75s; } .bd-fields div:nth-child(6) { animation-delay: .85s; }
+.bd-fields div:nth-child(7) { animation-delay: .95s; }
+.bd-fields dt { font: 500 9.5px var(--mono); text-transform: uppercase; letter-spacing: .18em; color: var(--muted); }
+.bd-fields dd { font: 500 15px var(--mono); margin-top: 3px; }
+.bd-code {
+  margin-top: 20px; height: 30px; width: min(240px, 60%); opacity: .7;
+  background: repeating-linear-gradient(90deg, var(--fg) 0 2px, transparent 2px 4px, var(--fg) 4px 5px, transparent 5px 9px, var(--fg) 9px 12px, transparent 12px 14px, var(--fg) 14px 15px, transparent 15px 19px);
+}
+
+.bd-stamp {
+  position: absolute; right: 26px; bottom: 20px; display: grid; justify-items: center; gap: 2px;
+  padding: 12px 16px; border: 2px solid var(--accent); border-radius: 50%/45%; color: var(--accent);
+  font: 600 13px var(--mono); text-transform: uppercase; letter-spacing: .22em;
+  opacity: 0; transform: scale(2.4) rotate(-4deg); mix-blend-mode: var(--stamp-blend);
+}
+.bd-stamp svg { width: 16px; height: 21px; }
+.bd-stamp small { font-size: 8.5px; letter-spacing: .2em; opacity: .8; }
+.boarding-screen:is([data-stage="stamp"], [data-stage="tear"], [data-stage="runway"], [data-stage="takeoff"], [data-stage="open"]) .bd-stamp {
+  animation: bd-stamp .35s cubic-bezier(.3,1.6,.5,1) forwards;
+}
+@keyframes bd-stamp { to { opacity: .9; transform: scale(1) rotate(-12deg); } }
+
+.boarding-screen:is([data-stage="tear"], [data-stage="runway"], [data-stage="takeoff"], [data-stage="open"]) .bd-stub { transform: translate(40px, 30px) rotate(9deg); opacity: 0; }
+.boarding-screen:is([data-stage="runway"], [data-stage="takeoff"], [data-stage="open"]) .bd-pass { opacity: 0; transform: translateY(-50px) scale(.94); }
+
+.bd-sky { position: absolute; inset: 0; opacity: 0; transition: opacity .6s; pointer-events: none; }
+.boarding-screen:is([data-stage="runway"], [data-stage="takeoff"], [data-stage="open"]) .bd-sky { opacity: 1; }
+.bd-horizon { position: absolute; left: 0; right: 0; top: 64%; height: 1px; background: var(--line-2); }
+.bd-runway { position: absolute; left: 0; right: 0; top: calc(64% + 18px); height: 2px; overflow: hidden; }
+.bd-runway i { position: absolute; top: 0; width: 7vw; height: 2px; background: var(--accent); opacity: .55; animation: bd-dash .9s linear infinite; }
+.bd-runway i:nth-child(1) { left: 0; } .bd-runway i:nth-child(2) { left: 14%; } .bd-runway i:nth-child(3) { left: 28%; } .bd-runway i:nth-child(4) { left: 42%; }
+.bd-runway i:nth-child(5) { left: 56%; } .bd-runway i:nth-child(6) { left: 70%; } .bd-runway i:nth-child(7) { left: 84%; } .bd-runway i:nth-child(8) { left: 98%; }
+@keyframes bd-dash { to { transform: translateX(-14vw); } }
+.boarding-screen[data-stage="takeoff"] .bd-runway i { animation-duration: .25s; }
+
+.bd-plane {
+  position: absolute; left: 8%; top: calc(64% - clamp(40px, 6.6vw, 82px) + 2px); width: clamp(140px, 22vw, 270px); overflow: visible;
+  fill: var(--fg); transform-origin: 30% 80%;
+  transition: transform 1.7s cubic-bezier(.55,0,.75,.35);
+}
+.bd-plane .bd-win { stroke: var(--bg); stroke-width: 2.4; stroke-dasharray: 2 5; fill: none; }
+.bd-plane .bd-cockpit { fill: var(--bg); }
+.bd-plane .bd-trail { fill: none; stroke: var(--accent); stroke-width: 1.4; stroke-dasharray: 410; stroke-dashoffset: 410; opacity: .8; transition: stroke-dashoffset 1.4s ease-out; }
+.boarding-screen[data-stage="runway"] .bd-plane { animation: bd-roll .18s ease-in-out infinite alternate; }
+@keyframes bd-roll { to { translate: 0 1px; } }
+.boarding-screen:is([data-stage="takeoff"], [data-stage="open"]) .bd-plane { transform: translate(105vw, -62vh) rotate(-17deg) scale(.7); }
+.boarding-screen:is([data-stage="takeoff"], [data-stage="open"]) .bd-trail { stroke-dashoffset: 0; }
+.bd-depart {
+  position: absolute; left: 0; right: 0; top: calc(64% + 44px); text-align: center;
+  font: italic 400 clamp(20px, 3vw, 30px) var(--display); color: var(--fg-2);
+  opacity: 0; transform: translateY(10px); transition: opacity .8s .5s, transform .8s .5s;
+}
+.boarding-screen:is([data-stage="takeoff"], [data-stage="open"]) .bd-depart { opacity: 1; transform: none; }
+
+.bd-skip {
+  position: absolute; right: var(--gutter); bottom: 22px; background: none; border: 1px solid var(--line-2); border-radius: 999px;
+  padding: 8px 16px; color: var(--muted); font: 500 10.5px var(--mono); text-transform: uppercase; letter-spacing: .18em; transition: color .2s, border-color .2s;
+}
+.bd-skip:hover { color: var(--fg); border-color: var(--fg); }
+
+@media (max-width: 600px) {
+  .bd-board span:nth-child(3) { display: none; }
+  .bd-pass { grid-template-columns: 1fr; }
+  .bd-main { border-radius: 14px 14px 0 0; border-right: 1px solid var(--pp-line); border-bottom: none; padding: 22px 20px; }
+  .bd-stub { border-radius: 0 0 14px 14px; border-left: 1px solid var(--pp-line); border-top: 2px dashed var(--pp-line); flex-direction: row; flex-wrap: wrap; align-items: center; gap: 8px 18px; padding: 16px 20px; }
+  .bd-stub b { font-size: 32px; }
+  .bd-stub::before, .bd-stub::after { top: -9px; bottom: auto; }
+  .bd-stub::before { left: -9px; } .bd-stub::after { left: auto; right: -9px; }
+  .bd-fields { grid-template-columns: repeat(3, auto); }
+  .bd-stamp { right: 14px; bottom: 14px; padding: 9px 12px; font-size: 11px; }
+  .boarding-screen:is([data-stage="tear"], [data-stage="runway"], [data-stage="takeoff"], [data-stage="open"]) .bd-stub { transform: translate(10px, 50px) rotate(5deg); }
+  .bd-plane { left: 4%; }
+}

@@ -10,7 +10,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Faculty+Glyphic&family=Inclusive+Sans:wght@400;700&family=Source+Serif+4:opsz,wght@8..60,500&family=Shippori+Mincho+B1:wght@400;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
-  <script>try { if (localStorage.getItem("ek-theme") === "light") document.documentElement.dataset.theme = "light"; } catch (e) {}</script>
+  <script>try { if (localStorage.getItem("ek-theme") === "light") document.documentElement.dataset.theme = "light"; } catch (e) {}
+  try { if (!sessionStorage.getItem("ek-boarded") && !matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("boarding"); } catch (e) {}</script>
 </head>
 <body>
   <!-- Shared marks: the fleur-de-lis and the EK crest. -->
@@ -25,6 +26,59 @@
       </g>
     </defs>
   </svg>
+
+  <!-- Boarding intro (intro.js): pass, stamp, tear, takeoff. Once per session. -->
+  <div class="boarding-screen" id="boarding" aria-label="Loading" role="presentation">
+    <div class="bd-board"><span>Departures</span><span>EK 2008</span><span>Paris · Tokyo · Everywhere</span><span class="bd-status">Now boarding</span></div>
+
+    <div class="bd-pass">
+      <div class="bd-main">
+        <div class="bd-top">
+          <span class="bd-house"><svg viewBox="-38 0 76 100" aria-hidden="true"><use href="#fleur" /></svg> Maison Krugolets</span>
+          <span>Boarding pass · Carte d'embarquement</span>
+        </div>
+        <div class="bd-route">
+          <div><b>BKN</b><span>Brooklyn, NY</span></div>
+          <svg class="bd-arc" viewBox="0 0 120 30" aria-hidden="true"><path d="M4 26 Q60 -6 116 26" /><circle cx="116" cy="26" r="2.5" /></svg>
+          <div><b>EK</b><span>Elie Krugolets</span></div>
+        </div>
+        <dl class="bd-fields">
+          <div><dt>Passenger</dt><dd>You</dd></div>
+          <div><dt>Flight</dt><dd>EK 2008</dd></div>
+          <div><dt>Date</dt><dd data-date>—</dd></div>
+          <div><dt>Boarding</dt><dd data-now>—</dd></div>
+          <div><dt>Gate</dt><dd>MMVIII</dd></div>
+          <div><dt>Seat</dt><dd>1A</dd></div>
+          <div><dt>Class</dt><dd>Première</dd></div>
+        </dl>
+        <div class="bd-code" aria-hidden="true"></div>
+        <div class="bd-stamp" aria-hidden="true">
+          <svg viewBox="-38 0 76 100"><use href="#fleur" /></svg>
+          <span>Embarqué</span><small>EK · MMVIII</small>
+        </div>
+      </div>
+      <div class="bd-stub">
+        <span>EK 2008</span><b>1A</b><span>Gate MMVIII</span><span>BKN → EK</span>
+      </div>
+    </div>
+
+    <div class="bd-sky" aria-hidden="true">
+      <div class="bd-horizon"></div>
+      <div class="bd-runway"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <svg class="bd-plane" viewBox="0 0 200 60">
+        <path class="bd-trail" d="M-400 32 H8" />
+        <path d="M14 25 L4 3 H19 L44 24 Z" />
+        <path d="M10 32 C10 26 18 24 30 24 H158 C175 24 189 28 197 33 C189 37 177 38 164 38 H30 C18 38 10 36 10 32 Z" />
+        <path d="M76 33 H122 L102 52 H89 Z" />
+        <rect x="92" y="40" width="24" height="8" rx="4" />
+        <path class="bd-win" d="M40 29 H150" />
+        <path class="bd-cockpit" d="M176 28 L186 30 L184 32 L175 31 Z" />
+      </svg>
+      <p class="bd-depart">EK 2008 · Departed · Welcome aboard</p>
+    </div>
+
+    <button class="bd-skip" type="button">Skip ↗</button>
+  </div>
 
   <header class="top">
     <a class="brand" href="#/" aria-label="Elie Krugolets, home">
@@ -63,5 +117,6 @@
   <script src="data.js"></script>
   <script src="icons.js"></script>
   <script src="app.js"></script>
+  <script src="intro.js"></script>
 </body>
 </html>
