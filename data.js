@@ -27,7 +27,7 @@ window.SITE = {
   mediaKit: {
     handle: "@eliemmos",
     avatar: "avatars/profile.jpg", // the profile picture used on Instagram and TikTok
-    bio: "NYC-based creator making lifestyle, fashion, travel and fintech content.",
+    bio: "NYC-based creator making lifestyle, fashion, travel and startup culture content.",
     niches: ["Lifestyle", "Fashion", "Travel", "Finance & fintech", "Startups", "NYC"],
     statsAsOf: "Dec 2026",
     // Per-account numbers, added up from each public post on the date in `statsAsOf`.
