@@ -17,7 +17,7 @@
     { key: "about", nav: "About", title: "The Passport", teaser: "Who I am" },
     { key: "socials", nav: "Socials", title: "The Media Kit", teaser: "Stats · brands · UGC" },
     { key: "work", nav: "Work", title: "Holdings", teaser: "Forge · Signlr · Flipper" },
-    { key: "record", nav: "Record", title: "The Ledger", teaser: "Finance · Murrow · today" },
+    { key: "record", nav: "Record", title: "The Logbook", teaser: "Finance · Murrow · today" },
     { key: "travel", nav: "Travel", title: "Journeys", teaser: `${T.places.length} countries · ${stateCount} states` },
     { key: "resume", nav: "Resume", title: "Dossier", teaser: "The full record" },
   ];
