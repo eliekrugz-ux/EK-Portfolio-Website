@@ -61,7 +61,7 @@
   document.getElementById("overlay-nav").innerHTML = navLinks;
   document.getElementById("year-roman").textContent = roman(new Date().getFullYear());
 
-  // Light / dark switch. Dark is the house default; the choice is remembered on this device.
+  // Light / dark switch. Light is the default; the choice is remembered on this device.
   const themeBtn = document.getElementById("theme");
   const syncThemeBtn = () => themeBtn.setAttribute("aria-label",
     document.documentElement.dataset.theme === "light" ? "Turn cabin lights off (dark mode)" : "Turn cabin lights on (light mode)");
