@@ -21,7 +21,7 @@
     { key: "travel", nav: "Travel", title: "Journeys", teaser: `${T.places.length} countries · ${stateCount} states` },
     { key: "resume", nav: "Resume", title: "Dossier", teaser: "The full record" },
   ];
-  CHAPTERS.forEach((c, i) => { c.num = roman(i + 1); });
+  CHAPTERS.forEach((c, i) => { c.num = roman(i + 1); c.gate = "ABC"[i >> 1] + (i % 2 + 1); });
 
   const fleurPaths = `
     <path d="M0 6 C-13 22 -14 44 0 62 C14 44 13 22 0 6 Z" />
@@ -56,7 +56,7 @@
   document.getElementById("overlay-socials").innerHTML = liveSocials.map(s => `<a ${ext(s.url)}>${esc(s.name)}</a>`).join("")
     + `<a href="mailto:${esc(S.email)}">Email</a>`;
 
-  const navLinks = CHAPTERS.map(c => `<a href="#/${c.key}"><i>${c.num}</i>${esc(c.nav)}</a>`).join("");
+  const navLinks = CHAPTERS.map(c => `<a href="#/${c.key}" title="Gate ${c.gate}"><i>${c.gate}</i>${esc(c.nav)}</a>`).join("");
   document.getElementById("nav").innerHTML = navLinks;
   document.getElementById("overlay-nav").innerHTML = navLinks;
   document.getElementById("year-roman").textContent = roman(new Date().getFullYear());
@@ -64,7 +64,7 @@
   // Light / dark switch. Dark is the house default; the choice is remembered on this device.
   const themeBtn = document.getElementById("theme");
   const syncThemeBtn = () => themeBtn.setAttribute("aria-label",
-    document.documentElement.dataset.theme === "light" ? "Switch to dark mode" : "Switch to light mode");
+    document.documentElement.dataset.theme === "light" ? "Turn cabin lights off (dark mode)" : "Turn cabin lights on (light mode)");
   syncThemeBtn();
   themeBtn.addEventListener("click", () => {
     const light = document.documentElement.dataset.theme !== "light";
@@ -93,7 +93,7 @@
     return `
       <header class="ch-head">
         <span class="ch-big" aria-hidden="true">${c.num}</span>
-        <span class="ch-num">Chapter ${c.num} · ${esc(c.nav)}</span>
+        <span class="ch-num">Chapter ${c.num} · ${esc(c.nav)} · Gate ${c.gate}</span>
         <h1>${esc(c.title)}</h1>
         ${sub ? `<p>${esc(sub)}</p>` : ""}
       </header>`;
@@ -111,6 +111,47 @@
     saves: socialTotal("saves"),
   };
 
+
+  // Split-flap letters: each character spins through the alphabet, then settles.
+  const FLAP = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+  const flap = (el, delay = 0) => {
+    const text = el.dataset.flap;
+    el.setAttribute("aria-label", text);
+    el.innerHTML = [...text].map(ch => `<b aria-hidden="true">${ch === " " ? "&nbsp;" : FLAP[0]}</b>`).join("");
+    const cells = [...el.children], start = performance.now() + delay;
+    const ends = [...text].map((_, i) => start + 300 + i * 45 + Math.random() * 350);
+    const t = setInterval(() => {
+      const now = performance.now();
+      if (!document.body.contains(el)) return clearInterval(t);
+      let busy = false;
+      cells.forEach((c, i) => {
+        if (text[i] === " ") return;
+        if (now >= ends[i]) c.textContent = text[i];
+        else { busy = true; if (now >= start) c.textContent = FLAP[Math.random() * FLAP.length | 0]; }
+      });
+      if (!busy) clearInterval(t);
+    }, 60);
+  };
+
+  // Altimeter on the right edge, and the plane on the Logbook's flight path, both follow the scroll.
+  const alt = document.getElementById("alt");
+  const onScroll = () => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    const p = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
+    if (alt) {
+      alt.style.setProperty("--p", p);
+      alt.querySelector("b").textContent = (Math.round(p * 380) * 100).toLocaleString("en-US");
+      alt.classList.toggle("show", max > 240);
+    }
+    const fp = document.getElementById("fpath");
+    if (fp) {
+      const r = fp.getBoundingClientRect();
+      const y = Math.min(r.height, Math.max(0, innerHeight * .45 - r.top));
+      fp.style.setProperty("--fp", `${y}px`);
+    }
+  };
+  addEventListener("scroll", onScroll, { passive: true });
+  addEventListener("resize", onScroll);
 
   // ---------- home ----------
   function renderHome() {
@@ -131,13 +172,15 @@
       <section class="market" data-reveal aria-label="At a glance">
         ${stats.map(([k, v, up, note]) => `<div${note ? ` title="${esc(note)}"` : ""}><span>${esc(k)}</span><b>${up ? `<em>▲</em>` : ""}${esc(v)}</b>${note ? `<small>${esc(note)}</small>` : ""}</div>`).join("")}
       </section>
-      <section class="now" data-reveal aria-label="Currently">
-        <h2 class="label">Currently</h2>
+      <section class="now dep" data-reveal aria-label="Currently">
+        <div class="dep-head"><h2 class="label">Departures · Currently</h2><span class="dep-clock" id="dep-clock"></span></div>
+        <div class="dep-cols" aria-hidden="true"><span>Since</span><span>Role</span><span>With</span><span>Status</span></div>
         <ol>${S.now.map(n => `
           <li>${n.url ? `<a ${ext(n.url)}>` : "<div>"}
-            <span class="n-since">${esc(n.since)}</span>
+            <span class="n-since" data-flap="${esc(n.since.toUpperCase())}">${esc(n.since)}</span>
             <span class="n-role">${esc(n.role)}</span>
             <span class="n-org">${esc(n.org)}${n.url ? " ↗" : ""}</span>
+            <span class="n-status" data-flap="IN FLIGHT">In flight</span>
           ${n.url ? "</a>" : "</div>"}</li>`).join("")}
         </ol>
       </section>
@@ -151,11 +194,16 @@
           </a></li>`).join("")}
         </ol>
       </section>`;
+    const clock = document.getElementById("dep-clock");
+    const tick = () => { if (!document.body.contains(clock)) return clearInterval(tick.t); clock.textContent = new Date().toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "America/New_York" }) + " NYC"; };
+    tick(); tick.t = setInterval(tick, 15000);
+    app.querySelectorAll("[data-flap]").forEach((el, i) => flap(el, 250 + i * 90));
     document.getElementById("cue").addEventListener("click", () =>
       document.getElementById("contents").scrollIntoView({ behavior: "smooth" }));
   }
 
   // ---------- I. about ----------
+  const FR = { Surname: "Nom", "Given name": "Prénom", Born: "Né", "Place of origin": "Lieu d'origine", Studying: "Études", Minor: "Mineure", Languages: "Langues", Plays: "Joue", "Countries visited": "Pays visités" };
   function renderAbout() {
     const mrz1 = `P<BKN${S.name.split(" ").reverse().join("<<").toUpperCase()}`.padEnd(44, "<").slice(0, 44);
     const mrz2 = `EK2008<<${S.focus.join("<").toUpperCase().replace(/ /g, "<")}`.padEnd(44, "<").slice(0, 44);
@@ -172,9 +220,10 @@
               ${S.photo ? `<img src="${esc(S.photo)}" alt="${esc(S.name)}" onerror="this.remove()">` : ""}
               ${ekMark}
             </div>
-            <dl>${S.passport.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
+            <dl>${[...S.passport, ["Countries visited", String(T.places.length)]].map(([k, v]) => `<div><dt>${esc(k)}${FR[k] ? ` / ${esc(FR[k])}` : ""}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
           </div>
-          <div class="pp-mrz" aria-hidden="true">${esc(mrz1)}<br>${esc(mrz2)}</div>
+          <div class="pp-mrz" aria-hidden="true"><span>${esc(mrz1)}</span><span>${esc(mrz2)}</span></div>
+          <div class="pp-holo" aria-hidden="true"></div>
           <div class="pp-stamp" aria-hidden="true"><span>Brooklyn</span><svg viewBox="-40 0 80 100"><use href="#fleur" /></svg><span>New York</span></div>
         </div>
         <div class="story">
@@ -321,22 +370,25 @@
     const used = new Set(S.timeline.flatMap(e => e.tags));
     const items = S.timeline.filter(e => filter === "all" || e.tags.includes(filter));
     const years = [...new Set(items.map(e => yearOf(e.date)))];
+    let wp = 0;
     app.innerHTML = `
       ${chapterHead("record", "Everything so far, newest first. Click a line with + to read more.")}
       <div class="tabs" role="group" aria-label="Filter">${TAGS.filter(([k]) => k === "all" || used.has(k)).map(([k, l]) =>
         `<button data-f="${k}" aria-pressed="${k === filter}">${l}</button>`).join("")}</div>
-      <div class="ledger">${years.map(y => `
-        <section class="yr" data-reveal>
-          <div class="yr-head"><span class="yr-num">${roman(y)}</span><span class="yr-ar">${y}</span></div>
-          <ol>${items.filter(e => yearOf(e.date) === y).map(e => {
+      <div class="fpath" id="fpath">
+        <span class="fp-trail" aria-hidden="true"></span>
+        <svg class="fp-plane" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg>
+        ${years.map(y => `
+        <div class="fp-year" data-reveal><span>${roman(y)}</span><small>${y}</small></div>
+          ${items.filter(e => yearOf(e.date) === y).map(e => {
             const tags = e.tags.map(t => `<span class="tag${t === "award" ? " award" : ""}">${t === "award" ? "▲ " : ""}${esc(t === "lead" ? "leadership" : t)}</span>`).join("");
             const text = e.link
               ? `<a class="e-text" ${ext(e.link)}>${esc(e.text)} ↗</a>`
               : e.detail ? `<button class="e-text" aria-expanded="false">${esc(e.text)}<span class="more">+</span></button>`
               : `<span class="e-text">${esc(e.text)}</span>`;
-            return `<li><span class="e-date">${esc(e.date)}</span><div>${text}${e.detail ? `<p class="e-detail" hidden>${esc(e.detail)}</p>` : ""}</div><span class="e-tags">${tags}</span></li>`;
-          }).join("")}</ol>
-        </section>`).join("")}
+            const side = wp++ % 2 ? "r" : "l";
+            return `<div class="fp-wp ${side}" data-reveal><span class="fp-dot" aria-hidden="true"></span><div class="fp-card"><span class="e-date">${esc(e.date)}</span>${text}${e.detail ? `<p class="e-detail" hidden>${esc(e.detail)}</p>` : ""}<span class="e-tags">${tags}</span></div></div>`;
+          }).join("")}`).join("")}
       </div>
       ${[["finance", "The Finance Journey", S.journeys.finance], ["high-school", "The Murrow Years", S.journeys.highschool]].map(([id, title, j]) => `
         <section class="journey" id="${id}">
@@ -345,7 +397,7 @@
             <li data-reveal><span class="w">${esc(s.when)}</span><div><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></div></li>`).join("")}
           </ol>
         </section>`).join("")}`;
-    app.querySelectorAll("[data-f]").forEach(b => b.addEventListener("click", () => { filter = b.dataset.f; renderRecord(); reveal(); }));
+    app.querySelectorAll("[data-f]").forEach(b => b.addEventListener("click", () => { filter = b.dataset.f; renderRecord(); reveal(); onScroll(); }));
     app.querySelectorAll("button.e-text").forEach(b => b.addEventListener("click", () => {
       const d = b.nextElementSibling;
       d.hidden = !d.hidden;
@@ -374,7 +426,7 @@
     const regions = [...new Set(T.places.map(p => p.region))];
     let n = 0;
     app.innerHTML = `
-      ${chapterHead("travel", "Every stamp so far. Brooklyn is home base.")}
+      ${chapterHead("travel", "Every stamp so far, all flown out of New York City, home base.")}
       <section class="market" data-reveal>
         <div><span>Countries & territories</span><b>${T.places.length}</b></div>
         <div><span>U.S. states + D.C.</span><b>${stateCount}</b></div>
@@ -435,7 +487,24 @@
         ${s.items ? s.items.map(item).join("") : ""}
         ${s.info ? `<div class="r-info">${s.info.map(([k, v]) => `<p><b>${esc(k)}:</b> ${esc(v)}</p>`).join("")}</div>` : ""}
       </div>`;
-    const sec = (label, body) => `<div class="rsec" data-reveal><h2 class="r-title">${label}</h2>${body}</div>`;
+    const MON = s => { if (/present/i.test(s)) return "NOW"; const m = s.match(/([A-Za-z]{3})[a-z]*\.?\s+(\d{4})/); return m ? `${m[1].toUpperCase()} ${m[2].slice(2)}` : s.toUpperCase(); };
+    const when = w => { if (!w) return ""; const p = w.split(/\s[–-]\s/); return p.length > 1 ? `<small>${esc(MON(p[0]))} →</small><b>${esc(MON(p[1]))}</b>` : `<small>${esc(w.split(" ")[0])}</small><b>${esc(MON(w))}</b>`; };
+    const seg = x => `
+      <div class="t-seg">
+        <div class="t-when">${when(x.when)}</div>
+        <div class="t-body">
+          <h3>${esc(x.org)}</h3>
+          ${x.role ? `<i>${esc(x.role)}</i>` : ""}
+          ${(x.lines || []).map(l => `<p>${esc(l)}</p>`).join("")}
+          ${x.points ? `<ul>${x.points.map(p => `<li>${esc(p)}</li>`).join("")}</ul>` : ""}
+        </div>
+        <div class="t-where">${esc(x.where || "")}</div>
+      </div>`;
+    const info = (R.sections.find(s => s.info) || {}).info || [];
+    const CHECK = ["Technical Skills", "Certifications"];
+    let q = 0;
+    const row = (label, body) => `<div class="f-q"><span class="f-n">${String(++q).padStart(2, "0")}</span><div><div class="f-label">${esc(label)}</div>${body}</div></div>`;
+    const checks = list => `<div class="f-checks">${list.map(x => `<span><i>✓</i>${esc(x)}</span>`).join("")}</div>`;
     app.innerHTML = `
       ${chapterHead("resume", `${S.location} · ${S.email}`)}
       <section class="resume">
@@ -444,9 +513,20 @@
           <a class="ghost" href="${esc(R.pdf)}" download>Download PDF</a>
           <button class="print-btn" id="print">⎙ Print resume</button>
         </div>
-        ${R.sections.map(section).join("")}
-        ${sec("Skills", `<div class="skill-groups">${Object.entries(R.skills).map(([g, list]) =>
-          `<div class="sg"><span class="sg-name">${esc(g)}</span><div class="chips">${list.map(s => `<span>${esc(s)}</span>`).join("")}</div></div>`).join("")}</div>`)}
+        <div class="ticket" data-reveal>
+          <div class="t-head">
+            <div><b>${esc(S.name)}</b><span>${esc(S.location)} · ${esc(S.email)}</span></div>
+            <div class="t-ref"><span>Ref</span><b>EK 2008</b></div>
+          </div>
+          ${R.sections.filter(s => s.items).map(s => `<h2 class="t-title">${esc(s.title)}</h2>${s.items.map(seg).join("")}`).join("")}
+          <div class="t-foot"><span class="t-bc" aria-hidden="true"></span><span>${esc(S.short || S.name)} · Gate C2</span></div>
+        </div>
+        <div class="fform" data-reveal>
+          <h2 class="t-title">Additional Information</h2>
+          ${info.map(([k, v]) => row(k, CHECK.includes(k) ? checks(v.split(/;\s*/)) : `<p class="f-ans">${esc(v)}</p>`)).join("")}
+          ${Object.entries(R.skills).map(([g, list]) => row(g, checks(list))).join("")}
+          <div class="f-sign"><span>Signed</span><span class="f-sig">${esc(S.name)}</span></div>
+        </div>
       </section>`;
     // Print the actual PDF (not this page) by loading it in a hidden frame.
     // If the browser won't print from a frame, open the PDF so it can be printed from there.
@@ -494,6 +574,15 @@
     if (target) target.scrollIntoView(); else window.scrollTo(0, 0);
   }
 
-  window.addEventListener("hashchange", route);
+  // Clouds sweep across between pages; the new page is drawn while they cover the screen.
+  const clouds = document.getElementById("clouds");
+  const calm = matchMedia("(prefers-reduced-motion: reduce)");
+  function go() {
+    if (!clouds || calm.matches || document.documentElement.classList.contains("boarding")) { route(); onScroll(); return; }
+    clouds.classList.remove("go"); void clouds.offsetWidth; clouds.classList.add("go");
+    clearTimeout(go.t); go.t = setTimeout(() => { route(); onScroll(); }, 560);
+  }
+  window.addEventListener("hashchange", go);
   route();
+  onScroll();
 })();

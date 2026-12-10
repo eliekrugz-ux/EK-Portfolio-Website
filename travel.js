@@ -97,13 +97,15 @@ window.TravelMap = async function (root, T) {
   pins.append("circle").attr("class", "pin");
 
   const home = g.append("g").attr("class", "home-g").attr("transform", `translate(${projection(T.home)})`);
+  home.append("circle").attr("class", "home-ring");
   home.append("circle").attr("class", "home-pin");
-  home.append("text").attr("class", "home-label").text("HOME");
+  home.append("text").attr("class", "home-label").text("NYC");
 
   const sizePins = k => {
     g.style("--k", k);
     pins.selectAll(".pin").attr("r", 3 / k).attr("stroke-width", 1 / k);
     pins.selectAll(".pin-ring").attr("r", 3 / k).attr("stroke-width", 1 / k);
+    home.select(".home-ring").attr("r", 4 / k).attr("stroke-width", 1.2 / k);
     home.select(".home-pin").attr("r", 4 / k).attr("stroke-width", 1.2 / k);
     home.select(".home-label").attr("x", 7 / k).attr("y", 3 / k).style("font-size", `${9 / k}px`);
   };
