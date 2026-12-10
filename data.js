@@ -59,7 +59,7 @@ window.SITE = {
         followers: 645, views: 74496 },
     ],
     brands: [
-      { name: "Todd Agriscience", logo: "brands/todd.svg", what: "A deep-tech agriculture startup building farm sustainability management software", role: "GTM & Finance Intern", when: "Nov 2026 · current",
+      { name: "Todd Agriscience", logo: "brands/todd.svg", what: "A deep-tech agriculture startup building farm sustainability management software", role: "GTM Intern", when: "Nov 2026 · current",
         // Wordmark from toddagriscience.com. Colors from the site: off-white #FDFDFB, ink #2A2727, leaf green from its photography.
         theme: { light: true, logoBg: "#fdfdfb", bg: "linear-gradient(155deg, #fdfdfb 0%, #eef0e6 100%)", line: "#9db48a", accent: "#2a2727", ink: "#fdfdfb", font: "'Inter', Arial, sans-serif" },
         links: [["toddagriscience.com", "https://toddagriscience.com"], ["Todd on Instagram", "https://www.instagram.com/toddagriscience/"]] },
@@ -126,7 +126,7 @@ window.SITE = {
 
   // "Visas" on the home page: what I'm doing right now, newest first.
   now: [
-    { role: "GTM & Finance Intern", org: "Todd Agriscience", since: "Nov 2026", url: "https://toddagriscience.com" },
+    { role: "GTM Intern", org: "Todd Agriscience", since: "Nov 2026", url: "https://toddagriscience.com" },
     { role: "GTM Research", org: "Recurra AI", since: "Nov 2026" },
     { role: "Student Builder Group Leader", org: "AWS Student Builder Groups, Baruch", since: "Oct 2026" },
     { role: "Member", org: "Scholars of Finance, Baruch", since: "Sep 2026" },
@@ -147,7 +147,7 @@ window.SITE = {
   // tags: build · finance · lead · school · work · award · travel · life
   timeline: [
     { date: "11.26", text: "Earns Project Destined's Commercial Real Estate Fundamentals certificate", tags: ["finance", "award"], detail: "Completed the Project Destined CRE Fundamentals Certificate Program, awarded November 24, 2026." },
-    { date: "11.26", text: "Joins Todd as a GTM & Finance intern", tags: ["work"], detail: "Supporting go-to-market and finance at Todd (Todd Agriscience), a deep-tech agriculture startup offering farm sustainability management SaaS. I shadow farmer interviews and turn them into stories for LinkedIn and the company website.", link: "https://toddagriscience.com" },
+    { date: "11.26", text: "Joins Todd as a GTM intern", tags: ["work"], detail: "Supporting go-to-market at Todd (Todd Agriscience), a deep-tech agriculture startup offering farm sustainability management SaaS. I shadow farmer interviews and turn them into stories for LinkedIn and the company website.", link: "https://toddagriscience.com" },
     { date: "11.26", text: "Starts GTM research at Recurra AI", tags: ["work"], detail: "Researching new customer acquisition channels beyond cold email for a startup offering managed AI sales agents, and designing an AI voice agent campaign experiment." },
     { date: "10.26", text: "Builds Flipper at the Terac Zero Human Hackathon", tags: ["build"], detail: "Built and shipped Flipper in a day at the Terac Zero Human Hackathon: a resale-deals site that finds underpriced second-hand finds (furniture, sneakers, watches, cameras and more) with comps, fees and net profit worked out.", link: "https://flipperdeals.vercel.app" },
     { date: "10.26", text: "Selected as AWS Student Builder Group Leader at Baruch", tags: ["lead", "build", "school"], detail: "Leading Baruch's chapter of AWS Student Builder Groups, building a student community that learns cloud and AI skills through hands-on projects." },
@@ -281,8 +281,8 @@ window.SITE = {
           "Research and propose new customer acquisition channels beyond cold email for a startup offering managed AI sales agents",
           "Designed an AI voice agent campaign experiment, using AI tools to study competitors and set audience, budget, and metrics",
         ] },
-        { org: "Todd Agriscience (Todd)", where: "Remote", role: "GTM & Finance Intern", when: "Nov 2026 – Present", points: [
-          "Support go to market and finance initiatives for a deep tech agriculture startup offering farm sustainability management SaaS",
+        { org: "Todd Agriscience (Todd)", where: "Remote", role: "GTM Intern", when: "Nov 2026 – Present", points: [
+          "Support go to market initiatives for a deep tech agriculture startup offering farm sustainability management SaaS",
           "Shadow farmer interviews and draft and edit their stories for LinkedIn and the company website to drive brand awareness",
         ] },
         { org: "Law Offices of Nataliya Borushchak, PC", where: "Brooklyn, NY", role: "Legal Clerk", when: "May 2026 – Present", points: [
