@@ -277,13 +277,14 @@ window.SITE = {
           lines: ["Cumulative GPA: 95.08 | Honors: ERM First Honors Award Recipient; AP Scholar Award Recipient; Municipal Credit Union Scholar"] },
       ] },
       { title: "Professional Experience", items: [
-        { org: "Recurra AI", where: "Remote", role: "GTM Research", when: "Nov 2026 – Present", points: [
-          "Research and propose new customer acquisition channels beyond cold email for a startup offering managed AI sales agents",
-          "Designed an AI voice agent campaign experiment, using AI tools to study competitors and set audience, budget, and metrics",
-        ] },
         { org: "Todd Agriscience (Todd)", where: "Remote", role: "GTM Intern", when: "Nov 2026 – Present", points: [
           "Support go to market initiatives for a deep tech agriculture startup offering farm sustainability management SaaS",
-          "Shadow farmer interviews and draft and edit their stories for LinkedIn and the company website to drive brand awareness",
+          "Draft and edit farmer stories for LinkedIn and the company website, focused on reader retention to drive brand awareness",
+        ] },
+        { org: "Content Creator", where: "New York, NY", role: "Independent Creator", when: "Jul 2026 – Present", points: [
+          "Create short form content on AI, startups, and college life across Instagram, TikTok, LinkedIn, and X",
+          "Generated 818K+ total views and grew an audience of 1,700+ followers across 6 accounts in 6 months",
+          "Work with various brands and startups to produce promotional short form content",
         ] },
         { org: "Law Offices of Nataliya Borushchak, PC", where: "Brooklyn, NY", role: "Legal Clerk", when: "May 2026 – Present", points: [
           "File and organize both physical and digital case documents, including no-fault and trip-and-fall personal injury claims",
@@ -312,11 +313,11 @@ window.SITE = {
           "Managed meeting agendas for 80+ members and oversaw 3+ monthly executive board meetings and member outreach",
         ] },
       ] },
-      { title: "Technical Projects", items: [
+      { title: "Projects", items: [
         { org: "Forge – AI-Powered Networking Platform (forgenetwork.app)", where: "Remote", role: "Solo Developer – Founder", when: "Aug 2026 – Sep 2026", points: [
+          "Acquired first users within the opening week through organic content and on-campus street interviews across NYC colleges",
           "Designed and shipped a full-stack, AI-powered personal networking platform independently using Anthropic's Claude Code",
           "Built AI features that rank a user's own contacts by relevance to a goal and draft personalized outreach",
-          "Acquired first users within the opening week through organic content and on-campus street interviews across NYC colleges",
         ] },
         { org: "Signlr – AI-Powered Trading Signals Platform (signlr.app)", where: "Remote", role: "Solo Developer – Founder", when: "May 2026 – Aug 2026", points: [
           "Built and shipped a full-stack fintech SaaS product independently using Anthropic's Claude Code, handling all architecture",
@@ -324,11 +325,11 @@ window.SITE = {
         ] },
       ] },
       { title: "Additional Information", info: [
-        ["Technical Skills", "Microsoft Office Associate Certification in Excel, PowerPoint, and Word; User-Generated Content (UGC) & Social Media Content Creation; Google Workspace"],
+        ["Technical Skills", "Microsoft Office Associate Certification in Excel, PowerPoint, and Word; Short Form Video Production & Editing; User-Generated Content (UGC) & Social Media Content Creation; Google Workspace"],
         ["Languages", "English (Native), Russian (Proficient)"],
         ["Volunteer Experience", "120+ hours of community service, including city cleanups, nonprofit outreach, and fundraising initiatives"],
         ["Certifications", "Anthropic Claude 101 & AI Fluency; J.P. Morgan Investment Banking Job Simulation (Forage); Fundamentals of Financial Analysis (London Business School)"],
-        ["Interests", "Making music, social media industry, startup culture, travel"],
+        ["Interests", "Making music, AI and consumer tech, social media industry, startup culture, travel"],
       ] },
     ],
     // Extra section on the site only (not in the PDF): the full skills list from LinkedIn.
