@@ -710,7 +710,7 @@ html.boarding .boarding-screen {
   -webkit-mask: linear-gradient(transparent, #000 25%, #000 75%, transparent); mask: linear-gradient(transparent, #000 25%, #000 75%, transparent); }
 .alt-read { position: absolute; left: -1px; right: 0; top: 50%; transform: translateY(-50%); padding: 4px 6px; border: 1px solid var(--accent); background: var(--bg); font: 500 9.5px var(--mono); color: var(--fg); display: flex; gap: 3px; align-items: baseline; }
 .alt-read small { font-size: 8px; color: var(--muted); }
-@media (max-width: 900px) { .alt { display: none; } }
+@media (max-width: 1280px) { .alt { display: none; } }
 
 /* window seat footer */
 .foot-mid { display: inline-flex; align-items: center; gap: 12px; }

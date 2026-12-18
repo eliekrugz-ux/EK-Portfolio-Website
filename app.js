@@ -40,6 +40,7 @@
         <stop offset=".62" stop-color="#d6249f"/><stop offset=".92" stop-color="#285aeb"/></radialGradient></defs>
       <path fill="url(#ig-grad)" d="${d}"/>`,
     TikTok: d => `<path fill="#25F4EE" transform="translate(-.8 -.6)" d="${d}"/><path fill="#FE2C55" transform="translate(.8 .6)" d="${d}"/><path fill="var(--fg)" d="${d}"/>`,
+    X: d => `<path fill="var(--fg)" transform="translate(1.8 1.8) scale(.85)" d="${d}"/>`,
     GitHub: d => `<path fill="var(--fg)" d="${d}"/>`,
   };
   const icon = name => window.ICONS && ICONS[name]

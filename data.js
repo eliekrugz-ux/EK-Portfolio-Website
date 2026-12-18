@@ -19,6 +19,7 @@ window.SITE = {
     { label: "IN", name: "LinkedIn", url: "https://www.linkedin.com/in/elie-krugolets" },
     { label: "IG", name: "Instagram", url: "https://www.instagram.com/eliemmos/" },
     { label: "TT", name: "TikTok", url: "https://www.tiktok.com/@eliemmos" },
+    { label: "X", name: "X", url: "https://x.com/eliekrugz" },
     { label: "GH", name: "GitHub", url: "https://github.com/eliekrugz-ux" },
   ],
 
@@ -98,6 +99,7 @@ window.SITE = {
     ],
     elsewhere: [
       { name: "LinkedIn", handle: "elie-krugolets · 645 followers", url: "https://www.linkedin.com/in/elie-krugolets", blurb: "Career updates, wins, and what I'm building." },
+      { name: "X", handle: "@eliekrugz", url: "https://x.com/eliekrugz", blurb: "Quick takes on AI, startups and college life." },
       { name: "GitHub", handle: "eliekrugz-ux", url: "https://github.com/eliekrugz-ux", blurb: "The code behind Forge and my other projects." },
     ],
   },
@@ -127,7 +129,6 @@ window.SITE = {
   // "Visas" on the home page: what I'm doing right now, newest first.
   now: [
     { role: "GTM Intern", org: "Todd Agriscience", since: "Nov 2026", url: "https://toddagriscience.com" },
-    { role: "GTM Research", org: "Recurra AI", since: "Nov 2026" },
     { role: "Student Builder Group Leader", org: "AWS Student Builder Groups, Baruch", since: "Oct 2026" },
     { role: "Member", org: "Scholars of Finance, Baruch", since: "Sep 2026" },
   ],
@@ -148,7 +149,7 @@ window.SITE = {
   timeline: [
     { date: "11.26", text: "Earns Project Destined's Commercial Real Estate Fundamentals certificate", tags: ["finance", "award"], detail: "Completed the Project Destined CRE Fundamentals Certificate Program, awarded November 24, 2026." },
     { date: "11.26", text: "Joins Todd as a GTM intern", tags: ["work"], detail: "Supporting go-to-market at Todd (Todd Agriscience), a deep-tech agriculture startup offering farm sustainability management SaaS. I shadow farmer interviews and turn them into stories for LinkedIn and the company website.", link: "https://toddagriscience.com" },
-    { date: "11.26", text: "Starts GTM research at Recurra AI", tags: ["work"], detail: "Researching new customer acquisition channels beyond cold email for a startup offering managed AI sales agents, and designing an AI voice agent campaign experiment." },
+    { date: "11.26", text: "Spends a month on GTM research at Recurra AI", tags: ["work"], detail: "Researched new customer acquisition channels beyond cold email for a startup offering managed AI sales agents, and designed an AI voice agent campaign experiment." },
     { date: "10.26", text: "Builds Flipper at the Terac Zero Human Hackathon", tags: ["build"], detail: "Built and shipped Flipper in a day at the Terac Zero Human Hackathon: a resale-deals site that finds underpriced second-hand finds (furniture, sneakers, watches, cameras and more) with comps, fees and net profit worked out.", link: "https://flipperdeals.vercel.app" },
     { date: "10.26", text: "Selected as AWS Student Builder Group Leader at Baruch", tags: ["lead", "build", "school"], detail: "Leading Baruch's chapter of AWS Student Builder Groups, building a student community that learns cloud and AI skills through hands-on projects." },
     { date: "09.26", text: "Becomes a Scholars of Finance member at Baruch", tags: ["finance", "lead", "school"], detail: "Completing an 8-week Leadership Development Program on personal values, ethical decision making and leadership in finance, plus weekly workshops on technical finance, career readiness and networking." },
