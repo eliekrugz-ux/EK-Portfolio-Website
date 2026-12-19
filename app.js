@@ -366,6 +366,14 @@
     const GH = S.socials.find(s => s.name === "GitHub");
     app.innerHTML = `
       ${chapterHead("projects", "Apps I designed, built and launched myself.")}
+      <section class="gh" data-reveal aria-label="GitHub activity">
+        <div class="gh-head">
+          <div><h2>GitHub activity</h2><p id="gh-total">Loading activity…</p></div>
+          <a class="h-visit gh-link" ${ext(GH.url)}>${icon("GitHub")} ${esc(GH.url.replace(/^https?:\/\//, ""))} ↗</a>
+        </div>
+        <div class="gh-scroll" id="gh-grid"></div>
+        <div class="gh-key" aria-hidden="true">Less ${[0, 1, 2, 3, 4].map(l => `<i data-l="${l}"></i>`).join("")} More</div>
+      </section>
       <section class="term" data-reveal>
         <div class="term-bar"><span><em>●</em> Apps</span><span>${S.work.length} apps · all live</span></div>
         <div class="term-row term-cols" aria-hidden="true">
@@ -386,14 +394,6 @@
               ${w.url ? `<a class="h-visit" ${ext(w.url)}>Visit ${esc(w.url.replace(/^https?:\/\//, ""))} ↗</a>` : ""}
             </div>
           </div>`).join("")}
-      </section>
-      <section class="gh" data-reveal aria-label="GitHub activity">
-        <div class="gh-head">
-          <div><h2>GitHub activity</h2><p id="gh-total">Loading activity…</p></div>
-          <a class="h-visit gh-link" ${ext(GH.url)}>${icon("GitHub")} ${esc(GH.url.replace(/^https?:\/\//, ""))} ↗</a>
-        </div>
-        <div class="gh-scroll" id="gh-grid"></div>
-        <div class="gh-key" aria-hidden="true">Less ${[0, 1, 2, 3, 4].map(l => `<i data-l="${l}"></i>`).join("")} More</div>
       </section>`;
     drawGitHub();
     app.querySelectorAll("[data-w]").forEach(b => b.addEventListener("click", () => {

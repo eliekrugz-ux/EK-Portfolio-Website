@@ -790,7 +790,7 @@ html.boarding .boarding-screen {
 @media (max-width: 600px) { .hero { padding: 24px 0 40px; } .hero-focus { font-size: 15.5px; } }
 
 /* ---------- projects: GitHub contribution grid ---------- */
-.gh { margin-top: 56px; padding: 24px; border: 1px solid var(--line); background: var(--panel); }
+.gh { margin-bottom: 40px; padding: 24px; border: 1px solid var(--line); background: var(--panel); }
 .gh-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 24px; }
 .gh-head h2 { font: italic 500 34px/1.1 var(--display); }
 .gh-head p { margin-top: 6px; color: var(--muted); }
