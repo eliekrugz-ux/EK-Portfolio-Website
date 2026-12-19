@@ -168,8 +168,8 @@
         <h1 class="hero-name">${esc(S.name)}</h1>
         <p class="hero-focus">${S.focus.map(esc).join(" · ")}</p>
         <p class="hero-est">Brooklyn · Est. MMVIII</p>
-        <button class="hero-cue" id="cue">Contents ↓</button>
       </section>
+      ${aboutSection()}
       <section class="market" data-reveal aria-label="At a glance">
         ${stats.map(([k, v, up, note]) => `<div${note ? ` title="${esc(note)}"` : ""}><span>${esc(k)}</span><b>${up ? `<em>▲</em>` : ""}${esc(v)}</b>${note ? `<small>${esc(note)}</small>` : ""}</div>`).join("")}
       </section>
@@ -187,7 +187,7 @@
       </section>
       <section class="contents" id="contents">
         <h2 class="label">Contents</h2>
-        <ol>${CHAPTERS.map(c => `
+        <ol>${CHAPTERS.filter(c => c.key !== "about").map(c => `
           <li data-reveal><a href="#/${c.key}">
             <span class="c-num">${c.num}.</span>
             <span class="c-title">${esc(c.title)}</span>
@@ -199,18 +199,15 @@
     const tick = () => { if (!document.body.contains(clock)) return clearInterval(tick.t); clock.textContent = new Date().toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "America/New_York" }) + " NYC"; };
     tick(); tick.t = setInterval(tick, 15000);
     app.querySelectorAll("[data-flap]").forEach((el, i) => flap(el, 250 + i * 90));
-    document.getElementById("cue").addEventListener("click", () =>
-      document.getElementById("contents").scrollIntoView({ behavior: "smooth" }));
   }
 
-  // ---------- I. about ----------
+  // ---------- I. about (sits under the name on the landing page) ----------
   const FR = { Surname: "Nom", "Given name": "Prénom", Born: "Né", "Place of origin": "Lieu d'origine", Studying: "Études", Minor: "Mineure", Languages: "Langues", Plays: "Joue", "Countries visited": "Pays visités" };
-  function renderAbout() {
+  function aboutSection() {
     const mrz1 = `P<BKN${S.name.split(" ").reverse().join("<<").toUpperCase()}`.padEnd(44, "<").slice(0, 44);
     const mrz2 = `EK2008<<${S.focus.join("<").toUpperCase().replace(/ /g, "<")}`.padEnd(44, "<").slice(0, 44);
-    app.innerHTML = `
-      ${chapterHead("about")}
-      <section class="about">
+    return `
+      <section class="about" id="about" aria-label="About">
         <div class="passport" data-reveal>
           <div class="pp-head">
             <svg viewBox="-40 0 80 100" aria-hidden="true"><use href="#fleur" /></svg>
@@ -548,7 +545,6 @@
   // ---------- router ----------
   const routes = {
     "": renderHome,
-    about: renderAbout,
     socials: renderSocials,
     work: renderWork,
     record: renderRecord,
@@ -556,7 +552,8 @@
     resume: renderResume,
   };
   // Finance and High School now live at the bottom of the Record; old links still land there.
-  const MOVED = { finance: ["record", "finance"], "high-school": ["record", "high-school"] };
+  // About is part of the landing page, so its link goes there.
+  const MOVED = { about: ["", "about"], finance: ["record", "finance"], "high-school": ["record", "high-school"] };
 
   function route() {
     let key = location.hash.replace(/^#\/?/, "").split("?")[0], anchor = null;
@@ -579,11 +576,24 @@
   const clouds = document.getElementById("clouds");
   const calm = matchMedia("(prefers-reduced-motion: reduce)");
   function go() {
+    // Already on the landing page: glide between the top and About instead of reloading it.
+    const key = location.hash.replace(/^#\/?/, "").split("?")[0];
+    if (document.body.dataset.page === "home" && (key === "" || key === "about")) {
+      setMenu(false);
+      const about = key && document.getElementById("about");
+      window.scrollTo({ top: about ? about.getBoundingClientRect().top + scrollY - 90 : 0, behavior: calm.matches ? "auto" : "smooth" });
+      return;
+    }
     if (!clouds || calm.matches || document.documentElement.classList.contains("boarding")) { route(); onScroll(); return; }
     clouds.classList.remove("go"); void clouds.offsetWidth; clouds.classList.add("go");
     clearTimeout(go.t); go.t = setTimeout(() => { route(); onScroll(); }, 560);
   }
   window.addEventListener("hashchange", go);
+  // Clicking the link for where you already are does not change the hash, so glide there by hand.
+  document.addEventListener("click", e => {
+    const a = e.target.closest("a[href^='#/']");
+    if (a && a.getAttribute("href") === location.hash && document.body.dataset.page === "home") go();
+  });
   route();
   onScroll();
 })();
