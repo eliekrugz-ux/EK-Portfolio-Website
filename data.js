@@ -35,26 +35,26 @@ window.SITE = {
     // Instagram likes/comments cover the posts visible to the public (12 of 19 on @eliemmos).
     // TikTok numbers were confirmed from Elie's screenshots on 2026-09-24.
     accounts: [
-      // Views are the 5 public reels (518K + 18K + 16.9K + 2,049 + 9, public profile 2026-12-06); likes/comments add the reels to the 12 public photo posts.
+      // Views are the 5 public reels (519K + 18K + 16.9K + 2,054 + 9, public profile 2026-12-18); likes/comments add the reels to the 12 public photo posts.
       // Shares include reposts (15.7K + 1,160, 708 + 30, 134 + 13). From Elie's screenshots, 2026-09-24.
       { platform: "Instagram", handle: "@eliemmos", role: "Personal", url: "https://www.instagram.com/eliemmos/", avatar: "avatars/profile.jpg",
-        followers: 670, posts: 19, views: 554958, likes: 30786, comments: 765, shares: 17745, saves: 1564 },
-      // TikTok @eliemmos: views 106.4K + 32.6K + 2,928 and likes = profile total (19.2K, rounded), public profile 2026-12-10.
+        followers: 678, posts: 19, views: 555963, likes: 30786, comments: 765, shares: 17745, saves: 1564 },
+      // TikTok @eliemmos: views 106.8K + 32.6K + 2,929 and likes = profile total (19.2K, rounded), public profile 2026-12-18.
       { platform: "TikTok", handle: "@eliemmos", role: "Personal", url: "https://www.tiktok.com/@eliemmos", avatar: "avatars/profile.jpg",
-        followers: 314, posts: 3, views: 141928, likes: 19200, comments: 224, shares: 3218, saves: 817 },
+        followers: 314, posts: 3, views: 142329, likes: 19200, comments: 224, shares: 3218, saves: 817 },
       // Whole account, 10 reels: views 2251 + 2055 + 4007 + 1183 + 711 + 874 + 1494 + 3052 + 706 + 2282; likes 85 + 40 + 131 + 61 + 47 + 51 + 48 + 107 + 41 + 107;
       // comments 16 + 9 + 4 + 8 + 2 + 6 + 10 + 12. From Elie, 2026-11-04. Shares + reposts: 12 + 9 + 8 + 34 + 5 + 6 + 7 + 5 + 16 + 23 + 7 + 13.
       // Views also include the deleted Onsen Retreat reel (3,565).
-      // Views updated 2026-12-06 from the public reels grid (12 reels): 2395 + 84 + 2824 + 2441 + 8113 + 1662 + 845 + 3190 + 2127 + 2341 + 4344 + 1269 = 31,635, + 3,565 Onsen.
+      // Views updated 2026-12-18 from the full public reels grid (all 18 reels): 48,297, + 3,565 Onsen.
       // Likes/comments/shares are still the 2026-11-04 numbers (not public).
       { platform: "Instagram", handle: "@eliemmos.mp4", role: "UGC & professional", url: "https://www.instagram.com/eliemmos.mp4/", avatar: "avatars/profile.jpg",
-        followers: 144, posts: 18, views: 46343, likes: 718, comments: 67, shares: 145 },
+        followers: 154, posts: 18, views: 51862, likes: 718, comments: 67, shares: 145 },
       // Flip UGC lives here for now; the Flip brand card shows the same videos.
       { platform: "TikTok", handle: "@eliemmos.mp4", role: "UGC & professional", url: "https://www.tiktok.com/@eliemmos.mp4", avatar: "avatars/profile.jpg",
         followers: 1, posts: 2, views: 268, likes: 3, comments: 0, shares: 0, saves: 0 },
-      // Finance UGC account (Flip + Raijin). Views are from the one reel (636, from Elie, 2026-10-10); it is no longer public. Followers from the public profile, 2026-12-10.
+      // Finance UGC account (Flip + Raijin). Views are from the one reel (636, from Elie, 2026-10-10); it is no longer public. Followers from the public profile, 2026-12-18.
       { platform: "Instagram", handle: "@eliemmos.xlxs", role: "Finance UGC", url: "https://www.instagram.com/eliemmos.xlxs/", avatar: "avatars/xlxs.jpg",
-        followers: 5, posts: 0, views: 636, likes: 36, comments: 6 },
+        followers: 7, posts: 0, views: 636, likes: 36, comments: 6 },
       // LinkedIn views = total post impressions (74,496) and followers (645), from Elie, 2026-12-07.
       { platform: "LinkedIn", handle: "elie-krugolets", role: "Professional", url: "https://www.linkedin.com/in/elie-krugolets", avatar: "avatars/profile.jpg",
         followers: 645, views: 74496 },

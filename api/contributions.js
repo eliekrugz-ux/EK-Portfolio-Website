@@ -1,4 +1,4 @@
-// Reads the public GitHub contribution grid and returns it as small JSON. Cached for six hours.
+// Reads the public GitHub contribution grid and returns it as small JSON. Cached for an hour.
 const USER = "eliekrugz-ux";
 
 function parse(html) {
@@ -23,7 +23,7 @@ module.exports = async (req, res) => {
     if (!r.ok) throw new Error(`GitHub answered ${r.status}`);
     const data = parse(await r.text());
     if (data.days.length < 300) throw new Error("Unexpected page");
-    res.setHeader("Cache-Control", "public, s-maxage=21600, stale-while-revalidate=86400");
+    res.setHeader("Cache-Control", "public, s-maxage=3600, stale-while-revalidate=86400");
     res.status(200).json(data);
   } catch (e) {
     res.setHeader("Cache-Control", "no-store");

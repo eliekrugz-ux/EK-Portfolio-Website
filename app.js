@@ -332,7 +332,10 @@
   let ghData;
   function drawGitHub() {
     ghData = ghData || getJSON("/api/contributions").catch(() => getJSON("github.json"));
-    ghData.then(({ total, days }) => {
+    ghData.then(({ total, days: all }) => {
+      // GitHub counts in UTC, so in the evening its grid already holds an empty tomorrow.
+      const today = new Date().toLocaleDateString("en-CA", { timeZone: "America/New_York" });
+      const days = all.filter(d => d[0] <= today || d[1]);
       const grid = document.getElementById("gh-grid");
       if (!grid) return;
       const date = d => new Date(d + "T00:00:00Z");
@@ -341,9 +344,9 @@
       let last = "", lastCol = -9;
       const months = days.map(([d], i) => {
         const m = d.slice(0, 7), col = Math.floor((lead + i) / 7) + 1;
-        if (m === last || date(d).getUTCDate() > 7) return "";
+        if (m === last || (i && date(d).getUTCDate() > 7)) return "";
         last = m;
-        if (col - lastCol < 3 || col > weeks - 1) return "";
+        if (col - lastCol < 2 || col > weeks - 1) return "";
         lastCol = col;
         return `<span style="grid-column:${col} / span 3">${fmt(d, { month: "short" })}</span>`;
       }).join("");
@@ -351,6 +354,7 @@
       document.getElementById("gh-total").textContent = `${n} contributions in the last year`;
       grid.innerHTML = `<div class="gh-cal" style="--w:${weeks}" role="img" aria-label="${n} GitHub contributions in the last year">
         <div class="gh-months">${months}</div>
+        <div class="gh-wd"><span>Mon</span><span>Wed</span><span>Fri</span></div>
         <div class="gh-days">${days.map(([d, c, l], i) =>
           `<i data-l="${l}"${i ? "" : ` style="grid-row:${lead + 1}"`} title="${c || "No"} contribution${c === 1 ? "" : "s"} on ${fmt(d, { month: "short", day: "numeric", year: "numeric" })}"></i>`).join("")}</div></div>`;
       grid.scrollLeft = grid.scrollWidth;
