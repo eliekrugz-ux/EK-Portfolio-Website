@@ -1,4 +1,4 @@
-// Boarding intro: a boarding pass is stamped and torn, the plane takes off, and the site opens.
+// Opening animation: the plane taxis, takes off, and the site opens.
 // Plays once per browser session. Skipped for reduced motion; any click or key skips it.
 (function () {
   const root = document.documentElement;
@@ -24,20 +24,9 @@
     setTimeout(() => { root.classList.remove("boarding"); el.remove(); }, 900);
   }
 
-  // Boarding time on the pass is the visitor's own clock.
-  const t = new Date();
-  const hhmm = `${String(t.getHours()).padStart(2, "0")}:${String(t.getMinutes()).padStart(2, "0")}`;
-  el.querySelectorAll("[data-now]").forEach(n => { n.textContent = hhmm; });
-  el.querySelectorAll("[data-date]").forEach(n => {
-    n.textContent = t.toLocaleDateString("en-GB", { day: "2-digit", month: "short" }).toUpperCase();
-  });
-
-  stage("pass");
-  at(1500, () => stage("stamp"));
-  at(2250, () => stage("tear"));
-  at(3150, () => stage("runway"));
-  at(3850, () => stage("takeoff"));
-  at(5550, finish);
+  stage("runway");
+  at(1100, () => stage("takeoff"));
+  at(2750, finish);
 
   el.addEventListener("click", finish);
   window.addEventListener("keydown", finish, { once: true });
