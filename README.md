@@ -11,7 +11,7 @@ Almost everything on the site lives in [`data.js`](data.js): the about text, pas
 | File | What it does |
 | --- | --- |
 | `index.html` | Page shell: header, ticker, footer, shared fleur-de-lis mark |
-| `app.js` | Renders each chapter (About, Socials, Work, Record, Finance, High School, Travel, Resume) |
+| `app.js` | Renders each chapter (About, Socials, Projects, Record, Finance, High School, Travel, Resume) |
 | `styles.css` | All styling, including the fleur-de-lis cursor |
 | `travel.js` | The interactive travel map (loaded only on the Travel page) |
 | `icons.js` | Social brand icons (Simple Icons, CC0) |

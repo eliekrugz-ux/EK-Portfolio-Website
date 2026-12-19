@@ -16,7 +16,7 @@
   const CHAPTERS = [
     { key: "about", nav: "About", title: "The Passport", teaser: "Who I am" },
     { key: "socials", nav: "Socials", title: "The Media Kit", teaser: "Stats · brands · UGC" },
-    { key: "work", nav: "Work", title: "Holdings", teaser: "Forge · Signlr · Flipper" },
+    { key: "projects", nav: "Projects", title: "Technical Projects", teaser: "Forge · Signlr · Flipper" },
     { key: "record", nav: "Record", title: "The Logbook", teaser: "Finance · Murrow · today" },
     { key: "travel", nav: "Travel", title: "Journeys", teaser: `${T.places.length} countries · ${stateCount} states` },
     { key: "resume", nav: "Resume", title: "Dossier", teaser: "The full record" },
@@ -327,14 +327,45 @@
       </section>`;
   }
 
-  // ---------- III. work ----------
-  function renderWork() {
+  // The GitHub contribution grid: live from /api/contributions, or the saved copy if that is unavailable.
+  const getJSON = url => fetch(url).then(r => r.ok ? r.json() : Promise.reject(new Error(r.status)));
+  let ghData;
+  function drawGitHub() {
+    ghData = ghData || getJSON("/api/contributions").catch(() => getJSON("github.json"));
+    ghData.then(({ total, days }) => {
+      const grid = document.getElementById("gh-grid");
+      if (!grid) return;
+      const date = d => new Date(d + "T00:00:00Z");
+      const fmt = (d, o) => date(d).toLocaleDateString("en-US", { timeZone: "UTC", ...o });
+      const lead = date(days[0][0]).getUTCDay(), weeks = Math.ceil((lead + days.length) / 7);
+      let last = "", lastCol = -9;
+      const months = days.map(([d], i) => {
+        const m = d.slice(0, 7), col = Math.floor((lead + i) / 7) + 1;
+        if (m === last || date(d).getUTCDate() > 7) return "";
+        last = m;
+        if (col - lastCol < 3 || col > weeks - 1) return "";
+        lastCol = col;
+        return `<span style="grid-column:${col} / span 3">${fmt(d, { month: "short" })}</span>`;
+      }).join("");
+      const n = total.toLocaleString("en-US");
+      document.getElementById("gh-total").textContent = `${n} contributions in the last year`;
+      grid.innerHTML = `<div class="gh-cal" style="--w:${weeks}" role="img" aria-label="${n} GitHub contributions in the last year">
+        <div class="gh-months">${months}</div>
+        <div class="gh-days">${days.map(([d, c, l], i) =>
+          `<i data-l="${l}"${i ? "" : ` style="grid-row:${lead + 1}"`} title="${c || "No"} contribution${c === 1 ? "" : "s"} on ${fmt(d, { month: "short", day: "numeric", year: "numeric" })}"></i>`).join("")}</div></div>`;
+      grid.scrollLeft = grid.scrollWidth;
+    }).catch(() => { ghData = null; const t = document.getElementById("gh-total"); if (t) t.textContent = "See the latest on GitHub."; });
+  }
+
+  // ---------- III. projects ----------
+  function renderProjects() {
+    const GH = S.socials.find(s => s.name === "GitHub");
     app.innerHTML = `
-      ${chapterHead("work", "Products I designed, built and launched myself.")}
+      ${chapterHead("projects", "Apps I designed, built and launched myself.")}
       <section class="term" data-reveal>
-        <div class="term-bar"><span><em>●</em> Holdings</span><span>${S.work.length} positions · all live</span></div>
+        <div class="term-bar"><span><em>●</em> Apps</span><span>${S.work.length} apps · all live</span></div>
         <div class="term-row term-cols" aria-hidden="true">
-          <span>Ticker</span><span>Name</span><span>Since</span><span>Role</span><span>Status</span>
+          <span>Code</span><span>Name</span><span>Since</span><span>Role</span><span>Status</span>
         </div>
         ${S.work.map((w, i) => `
           <div class="holding">
@@ -351,7 +382,16 @@
               ${w.url ? `<a class="h-visit" ${ext(w.url)}>Visit ${esc(w.url.replace(/^https?:\/\//, ""))} ↗</a>` : ""}
             </div>
           </div>`).join("")}
+      </section>
+      <section class="gh" data-reveal aria-label="GitHub activity">
+        <div class="gh-head">
+          <div><h2>GitHub activity</h2><p id="gh-total">Loading activity…</p></div>
+          <a class="h-visit gh-link" ${ext(GH.url)}>${icon("GitHub")} ${esc(GH.url.replace(/^https?:\/\//, ""))} ↗</a>
+        </div>
+        <div class="gh-scroll" id="gh-grid"></div>
+        <div class="gh-key" aria-hidden="true">Less ${[0, 1, 2, 3, 4].map(l => `<i data-l="${l}"></i>`).join("")} More</div>
       </section>`;
+    drawGitHub();
     app.querySelectorAll("[data-w]").forEach(b => b.addEventListener("click", () => {
       const d = b.nextElementSibling;
       d.hidden = !d.hidden;
@@ -546,14 +586,14 @@
   const routes = {
     "": renderHome,
     socials: renderSocials,
-    work: renderWork,
+    projects: renderProjects,
     record: renderRecord,
     travel: renderTravel,
     resume: renderResume,
   };
   // Finance and High School now live at the bottom of the Record; old links still land there.
   // About is part of the landing page, so its link goes there.
-  const MOVED = { about: ["", "about"], finance: ["record", "finance"], "high-school": ["record", "high-school"] };
+  const MOVED = { about: ["", "about"], work: ["projects", null], finance: ["record", "finance"], "high-school": ["record", "high-school"] };
 
   function route() {
     let key = location.hash.replace(/^#\/?/, "").split("?")[0], anchor = null;
