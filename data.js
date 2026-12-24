@@ -55,9 +55,9 @@ window.SITE = {
       // Finance UGC account (Flip + Raijin). Views are from the one reel (636, from Elie, 2026-10-10); it is no longer public. Followers from the public profile, 2026-12-24.
       { platform: "Instagram", handle: "@eliemmos.xlxs", role: "Finance UGC", url: "https://www.instagram.com/eliemmos.xlxs/", avatar: "avatars/xlxs.jpg",
         followers: 10, posts: 0, views: 636, likes: 36, comments: 6 },
-      // LinkedIn views = total post impressions (74,496) and followers (645), from Elie, 2026-12-07.
+      // LinkedIn views = post impressions over the last 365 days (97,736), from Elie, 2026-12-24. Followers (645) from Elie, 2026-12-07.
       { platform: "LinkedIn", handle: "elie-krugolets", role: "Professional", url: "https://www.linkedin.com/in/elie-krugolets", avatar: "avatars/profile.jpg",
-        followers: 645, views: 74496 },
+        followers: 645, views: 97736 },
     ],
     brands: [
       { name: "Todd Agriscience", logo: "brands/todd.svg", what: "A deep-tech agriculture startup building farm sustainability management software", role: "GTM Intern", when: "Nov 2026 · current",
