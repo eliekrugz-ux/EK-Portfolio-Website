@@ -273,7 +273,7 @@ window.SITE = {
     sections: [
       { title: "Education and Honors", items: [
         { org: "Baruch College – City University of New York", where: "New York, NY", when: "Expected June 2030",
-          lines: ["Bachelor of Business Administration in Finance | Intended Minor: Computer Science"] },
+          lines: ["Bachelor of Business Administration in Finance | Intended Minor: Computer Science | GPA: 4.0"] },
         { org: "Edward R. Murrow High School", where: "Brooklyn, NY", role: "Murrow CTE Entrepreneurship & Murrow Music Institute", when: "Sep 2022 – Jun 2026",
           lines: ["Cumulative GPA: 95.08 | Honors: ERM First Honors Award Recipient; AP Scholar Award Recipient; Municipal Credit Union Scholar"] },
       ] },
@@ -284,7 +284,7 @@ window.SITE = {
         ] },
         { org: "Content Creator", where: "New York, NY", role: "Independent Creator", when: "Jul 2026 – Present", points: [
           "Create short form content on AI, startups, and college life across Instagram, TikTok, LinkedIn, and X",
-          "Generated 818K+ total views and grew an audience of 1,700+ followers across 6 accounts in 6 months",
+          "Generated 850K+ total views and grew an audience of 1,700+ followers across 6 accounts in 6 months",
           "Work with various brands and startups to produce promotional short form content",
         ] },
         { org: "Law Offices of Nataliya Borushchak, PC", where: "Brooklyn, NY", role: "Legal Clerk", when: "May 2026 – Present", points: [
